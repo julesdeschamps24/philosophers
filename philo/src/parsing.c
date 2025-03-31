@@ -18,7 +18,7 @@ static void	check_int(char *av)
 	{
 		while (i < 10)
 		{
-			if (av[i] > max[i])
+			if (av[i] > max[i] && (av[i] >= '0' && av[i] <= '9'))
 			{
 				write(2, INT_LIMIT, sizeof(INT_LIMIT));
 				exit(1);
@@ -30,6 +30,17 @@ static void	check_int(char *av)
 	}
 }
 
+static char	*cut_whitespace(char *av)
+{
+	int	i;
+
+	i = 0;
+	while ((av[i] == ' ' || av[i] == '\t' || av[i] == '\n' || av[i] == '\v'
+			|| av[i] == '\f' || av[i] == '\r') && av[i] != '\0')
+		i++;
+	return (&av[i]);
+}
+
 static void	check_digit(int ac, char **av)
 {
 	int	i;
@@ -39,20 +50,27 @@ static void	check_digit(int ac, char **av)
 	while (i < ac)
 	{
 		j = 0;
+		av[i] = cut_whitespace(av[i]);
+		if (av[i][j] == '+')
+			j++;
+		check_int(&av[i][j]);
 		while (av[i][j] >= '0' && av[i][j] <= '9')
 			j++;
-		if ((av[i][j] < '0' || av[i][j] > '9') && av[i][j] != '\0')
+		if (((av[i][j] < '0' || av[i][j] > '9') && av[i][j] != '\0')
+			|| av[i][0] == '\0')
 		{
 			write(2, DIGIT_ARG, sizeof(DIGIT_ARG));
 			exit(1);
 		}
-		check_int(av[i]);
 		i++;
 	}
 }
 
 void	check_arg(int ac, char **av)
 {
+	int	i;
+
+	i = 0;
 	if (ac != 5 && ac != 6)
 	{
 		write(2, USAGE_MSG, sizeof(USAGE_MSG));
@@ -62,4 +80,10 @@ void	check_arg(int ac, char **av)
 		exit(1);
 	}
 	check_digit(ac, av);
+	if (av[1][i] == '+')
+		i++;
+	while (av[1][i] == '0')
+		i++;
+	if (av[1][i] == '\0')
+		exit_msg(NULL, NB_PHILO, 0);
 }

@@ -10,6 +10,8 @@ HEADER= incs/philo.h
 SRC = main.c \
 	  parsing.c \
 	  utils.c \
+	  table_data.c \
+	  error.c \
 
 OBJ = $(SRC:.c=.o)
 

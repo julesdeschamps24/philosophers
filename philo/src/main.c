@@ -8,7 +8,8 @@
 
 int	main(int ac, char **av)
 {
-	int i; 
-	i = 1;
+	t_table *tab;
 	check_arg(ac, av);
+
+	tab = init_table(ac, av);
 }
