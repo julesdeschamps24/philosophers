@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/03/31 11:29:25 by judescha         ###   ########.fr       */
+/*   Updated: 2025/04/01 17:44:28 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define PHILO_H
 
 # include <pthread.h>
+# include <stdbool.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
@@ -32,15 +33,21 @@ typedef pthread_t		t_thr;
 
 typedef pthread_mutex_t	t_mtx;
 
-typedef struct s_philo
-{
-	t_thr philo;
-}						t_philo;
-
 typedef struct s_fork
 {
-	t_mtx fork;
-}		t_fork;
+	t_mtx				fork;
+	int					id;
+}						t_fork;
+
+typedef struct s_philo
+{
+	int					max_meal;
+	int					nb_meal;
+	bool				full;
+	t_fork				*right_fork;
+	t_fork				*left_fork;
+	t_thr				philo;
+}						t_philo;
 
 typedef struct s_table
 {
@@ -48,13 +55,16 @@ typedef struct s_table
 	int					t_die;
 	int					t_eat;
 	int					t_sleep;
-	int max_eat; // if neg val
+	int					max_eat;
+	t_fork				*forks;
+	t_philo				*philos;
 }						t_table;
 
 void					check_arg(int ac, char **av);
 int						ft_atoi(const char *nptr);
 size_t					ft_strlen(const char *str);
-t_table					*init_table(int ac, char **av);
-void					exit_msg(void *ptr, char *msg, int floor);
+t_table					init_table(int ac, char **av);
+void					exit_msg(void *ptr, char *msg, int floor,
+							int under_floor);
 
 #endif

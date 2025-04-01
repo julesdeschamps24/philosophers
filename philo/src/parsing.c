@@ -41,6 +41,18 @@ static char	*cut_whitespace(char *av)
 	return (&av[i]);
 }
 
+static char	*cut_zero(char *av)
+{
+	int	i;
+
+	i = 0;
+	if (av[i] == '+')
+		i++;
+	while (av[i] == '0')
+		i++;
+	return (&av[i]);
+}
+
 static void	check_digit(int ac, char **av)
 {
 	int	i;
@@ -51,8 +63,7 @@ static void	check_digit(int ac, char **av)
 	{
 		j = 0;
 		av[i] = cut_whitespace(av[i]);
-		if (av[i][j] == '+')
-			j++;
+		av[i] = cut_zero(av[i]);
 		check_int(&av[i][j]);
 		while (av[i][j] >= '0' && av[i][j] <= '9')
 			j++;
@@ -85,5 +96,5 @@ void	check_arg(int ac, char **av)
 	while (av[1][i] == '0')
 		i++;
 	if (av[1][i] == '\0')
-		exit_msg(NULL, NB_PHILO, 0);
+		exit_msg(NULL, NB_PHILO, 0, 0);
 }

@@ -10,14 +10,14 @@ HEADER= incs/philo.h
 SRC = main.c \
 	  parsing.c \
 	  utils.c \
-	  table_data.c \
+	  init_data.c \
 	  error.c \
 
 OBJ = $(SRC:.c=.o)
 
 OBJS = $(addprefix $(OBJ_DIR), $(OBJ))
 
-ARGS = 5 200 200 200 7  
+ARGS = 3 200 200 200 7  
 
 all: $(NAME)
 
