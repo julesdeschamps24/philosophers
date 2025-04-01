@@ -12,6 +12,8 @@ SRC = main.c \
 	  utils.c \
 	  init_data.c \
 	  error.c \
+	  diner.c \
+	  free.c \
 
 OBJ = $(SRC:.c=.o)
 

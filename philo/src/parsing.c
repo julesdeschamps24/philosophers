@@ -49,7 +49,14 @@ static char	*cut_zero(char *av)
 	if (av[i] == '+')
 		i++;
 	while (av[i] == '0')
+	{
 		i++;
+		if (av[i] == '\0')
+		{
+			i--;
+			break ;
+		}
+	}
 	return (&av[i]);
 }
 
@@ -90,11 +97,11 @@ void	check_arg(int ac, char **av)
 		write(2, OPT_ARG, sizeof(OPT_ARG));
 		exit(1);
 	}
-	check_digit(ac, av);
 	if (av[1][i] == '+')
 		i++;
 	while (av[1][i] == '0')
 		i++;
 	if (av[1][i] == '\0')
 		exit_msg(NULL, NB_PHILO, 0, 0);
+	check_digit(ac, av);
 }

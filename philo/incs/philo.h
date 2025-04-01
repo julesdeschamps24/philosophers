@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/04/01 17:44:28 by judescha         ###   ########.fr       */
+/*   Updated: 2025/04/01 19:38:29 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ typedef struct s_philo
 {
 	int					max_meal;
 	int					nb_meal;
+	int 				id;
 	bool				full;
 	t_fork				*right_fork;
 	t_fork				*left_fork;
@@ -51,6 +52,7 @@ typedef struct s_philo
 
 typedef struct s_table
 {
+	bool				err;
 	int					nb_philo;
 	int					t_die;
 	int					t_eat;
@@ -66,5 +68,7 @@ size_t					ft_strlen(const char *str);
 t_table					init_table(int ac, char **av);
 void					exit_msg(void *ptr, char *msg, int floor,
 							int under_floor);
+int diner_sim(t_table *tab);
+void free_tab(t_table *tab);
 
 #endif
