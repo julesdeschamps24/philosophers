@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <unistd.h>
 
-static void	check_int(char *av)
+static int	check_int(char *av)
 {
 	int		i;
 	char	*max;
@@ -12,7 +12,7 @@ static void	check_int(char *av)
 	if (ft_strlen(av) > 10)
 	{
 		write(2, INT_LIMIT, sizeof(INT_LIMIT));
-		exit(1);
+		return (1);
 	}
 	if (ft_strlen(av) == 10)
 	{
@@ -21,13 +21,14 @@ static void	check_int(char *av)
 			if (av[i] > max[i] && (av[i] >= '0' && av[i] <= '9'))
 			{
 				write(2, INT_LIMIT, sizeof(INT_LIMIT));
-				exit(1);
+				return (1);
 			}
 			if (av[i] < max[i])
 				break ;
 			i++;
 		}
 	}
+	return (0);
 }
 
 static char	*cut_whitespace(char *av)
@@ -60,7 +61,7 @@ static char	*cut_zero(char *av)
 	return (&av[i]);
 }
 
-static void	check_digit(int ac, char **av)
+static int	check_digit(int ac, char **av)
 {
 	int	i;
 	int	j;
@@ -71,20 +72,22 @@ static void	check_digit(int ac, char **av)
 		j = 0;
 		av[i] = cut_whitespace(av[i]);
 		av[i] = cut_zero(av[i]);
-		check_int(&av[i][j]);
+		if (check_int(&av[i][j]) == 1)
+			return (1);
 		while (av[i][j] >= '0' && av[i][j] <= '9')
 			j++;
 		if (((av[i][j] < '0' || av[i][j] > '9') && av[i][j] != '\0')
 			|| av[i][0] == '\0')
 		{
 			write(2, DIGIT_ARG, sizeof(DIGIT_ARG));
-			exit(1);
+			return (1);
 		}
 		i++;
 	}
+	return (0);
 }
 
-void	check_arg(int ac, char **av)
+int	check_arg(int ac, char **av)
 {
 	int	i;
 
@@ -95,13 +98,16 @@ void	check_arg(int ac, char **av)
 		write(2, FIRST_ARG, sizeof(FIRST_ARG));
 		write(2, LAST_ARG, sizeof(LAST_ARG));
 		write(2, OPT_ARG, sizeof(OPT_ARG));
-		exit(1);
+		return (1);
 	}
 	if (av[1][i] == '+')
 		i++;
 	while (av[1][i] == '0')
 		i++;
 	if (av[1][i] == '\0')
-		exit_msg(NULL, NB_PHILO, 0, 0);
-	check_digit(ac, av);
+	{
+		error_msg(NULL, NB_PHILO, 0, 0);
+		return (1);
+	}
+	return (check_digit(ac, av));
 }

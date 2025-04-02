@@ -10,10 +10,10 @@
 int	main(int ac, char **av)
 {
 	t_table tab;
-	check_arg(ac, av);
-
+	if(check_arg(ac, av) == 1)
+		return (1);
 	tab = init_table(ac, av);
-	if(tab.err == true)
+	if(tab.end == true)
 		return (1);
 	diner_sim(&tab);
 	free_tab(&tab);

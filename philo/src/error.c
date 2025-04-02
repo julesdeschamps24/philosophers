@@ -9,10 +9,10 @@ void	free_table(t_table *tab, int floor)
 		free(tab->forks);
 	if (floor > 1)
 		free(tab->philos);
-	tab->err = true;
+	tab->end = true;
 }
 
-void	exit_msg(void *ptr, char *msg, int floor, int under_floor)
+void	error_msg(void *ptr, char *msg, int floor, int under_floor)
 {
 	t_table	*tab;
 
@@ -22,5 +22,4 @@ void	exit_msg(void *ptr, char *msg, int floor, int under_floor)
 		tab = (t_table *)ptr;
 		free_table(tab, under_floor);
 	}
-	exit(1);
 }
