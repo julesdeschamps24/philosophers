@@ -6,13 +6,14 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/04/02 09:28:46 by judescha         ###   ########.fr       */
+/*   Updated: 2025/04/02 11:41:40 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PHILO_H
 # define PHILO_H
 
+# include <errno.h>
 # include <pthread.h>
 # include <stdbool.h>
 # include <stddef.h>
@@ -29,6 +30,7 @@
 # define INT_LIMIT "Error: Only values equal to or less than INT_MAX\n"
 # define MEM_ALLOC_MSG "Error: Memory allocation failed.\n"
 # define NB_PHILO "Error: Number of philosophers must be greater than 0.\n"
+# define GTOD_ERR "gettimeofday error\n"
 
 typedef pthread_t		t_thr;
 
@@ -64,7 +66,7 @@ typedef struct s_table
 	t_philo				*philos;
 }						t_table;
 
-int					check_arg(int ac, char **av);
+int						check_arg(int ac, char **av);
 int						ft_atoi(const char *nptr);
 size_t					ft_strlen(const char *str);
 t_table					init_table(int ac, char **av);
@@ -72,5 +74,7 @@ void					error_msg(void *ptr, char *msg, int floor,
 							int under_floor);
 int						diner_sim(t_table *tab);
 void					free_tab(t_table *tab);
+size_t					ms_time_of_day(void);
+void					ms_sleep(size_t ms);
 
 #endif
