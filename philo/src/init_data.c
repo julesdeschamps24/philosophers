@@ -15,17 +15,17 @@ static void	init_philo(t_table *tab)
 		return ;
 	}
 	tab->philos[0].left_fork = &tab->forks[tab->nb_philo - 1];
-	tab->philos[0].left_fork->id = (tab->nb_philo - 1);
+	// printf("l.f: %d\n", tab->philos[0].left_fork->id);
 	while (i < tab->nb_philo)
 	{
 		tab->philos[i].id = i + 1;
 		if (i > 0)
 		{
 			tab->philos[i].left_fork = &tab->forks[i - 1];
-			tab->philos[i].left_fork->id = (i - 1);
+			// printf("l.f: %d\n", tab->philos[i].left_fork->id);
 		}
 		tab->philos[i].right_fork = &tab->forks[i];
-		tab->philos[i].right_fork->id = i;
+		// printf("r.f: %d\n", tab->philos[i].right_fork->id);
 		tab->philos[i].full = NULL;
 		tab->philos[i].nb_meal = 0;
 		if (tab->max_eat > 0)
@@ -43,11 +43,20 @@ static void	init_philo(t_table *tab)
 
 static void	init_fork(t_table *tab)
 {
+	int	i;
+
+	i = 0;
 	tab->forks = malloc(sizeof(t_fork) * tab->nb_philo);
 	if (!tab->forks)
 	{
 		error_msg(tab, MEM_ALLOC_MSG, 1, 0);
 		return ;
+	}
+	while (i < tab->nb_philo)
+	{
+		pthread_mutex_init(&tab->forks[i].fork, NULL);
+		tab->forks[i].id = i;
+		i++;
 	}
 }
 
