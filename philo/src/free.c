@@ -3,6 +3,6 @@
 
 void free_tab(t_table *tab)
 {
-	free(tab->philos);
-	free(tab->forks);
+	free(tab->fork);
+	free(tab->philo);
 }

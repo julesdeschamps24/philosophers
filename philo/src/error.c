@@ -3,13 +3,13 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-void	free_table(t_table *tab, int floor)
+void	free_table(t_table *table, int floor)
 {
 	if (floor > 0)
-		free(tab->forks);
+		free(table->fork);
 	if (floor > 1)
-		free(tab->philos);
-	tab->end = true;
+		free(table->philo);
+	table->data.end = true;
 }
 
 void	error_msg(void *ptr, char *msg, int floor, int under_floor)

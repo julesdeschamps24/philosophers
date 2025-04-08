@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/04/08 12:53:36 by judescha         ###   ########.fr       */
+/*   Updated: 2025/04/08 16:30:35 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ typedef struct s_philo
 
 typedef struct s_table
 {
-	t_table_data		*data;
+	t_table_data		data;
 	t_philo				*philo;
 	t_fork				*fork;
 }						t_table;
