@@ -38,7 +38,6 @@ int	ft_atoi(const char *nptr)
 	return (nb);
 }
 
-
 size_t	ms_time_of_day(void)
 {
 	struct timeval	tv;
@@ -51,8 +50,8 @@ size_t	ms_time_of_day(void)
 	// printf("sec: %zu\n", tv.tv_sec);
 	// printf("usec: %zu\n", tv.tv_usec);
 	// printf("ms sec: %zu\n", (((tv.tv_sec % 10000) * 1000) + tv.tv_usec
-			// / 1000));
-			return (((tv.tv_sec % 10000) * 1000) + tv.tv_usec / 1000);
+	// / 1000));
+	return (((tv.tv_sec % 10000) * 1000) + tv.tv_usec / 1000);
 }
 
 void	ms_sleep(size_t ms)

@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/04/02 11:41:40 by judescha         ###   ########.fr       */
+/*   Updated: 2025/04/08 12:53:36 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,11 +36,24 @@ typedef pthread_t		t_thr;
 
 typedef pthread_mutex_t	t_mtx;
 
+// on va suppr cette struct et faire uniqument un tableau de fork
+
 typedef struct s_fork
 {
 	t_mtx				fork;
 	int					id;
 }						t_fork;
+
+typedef struct s_table_data
+{
+	size_t				start;
+	int					nb_philo;
+	int					t_die;
+	int					t_eat;
+	int					t_sleep;
+	int					max_eat;
+	bool				end;
+}						t_table_data;
 
 typedef struct s_philo
 {
@@ -50,20 +63,16 @@ typedef struct s_philo
 	bool				full;
 	t_fork				*right_fork;
 	t_fork				*left_fork;
+	t_table_data		*data;
 	t_thr				philo;
 }						t_philo;
 
+
 typedef struct s_table
 {
-	size_t				start;
-	int					nb_philo;
-	int					t_die;
-	int					t_eat;
-	int					t_sleep;
-	int					max_eat;
-	bool				end;
-	t_fork				*forks;
-	t_philo				*philos;
+	t_table_data		*data;
+	t_philo				*philo;
+	t_fork				*fork;
 }						t_table;
 
 int						check_arg(int ac, char **av);

@@ -12,14 +12,13 @@ SRC = main.c \
 	  utils.c \
 	  init_data.c \
 	  error.c \
-	  diner.c \
 	  free.c \
 
 OBJ = $(SRC:.c=.o)
 
 OBJS = $(addprefix $(OBJ_DIR), $(OBJ))
 
-ARGS = 3 200 200 200 7  
+ARGS = 5 200 200 200 7  
 
 all: $(NAME)
 

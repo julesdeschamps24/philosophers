@@ -60,29 +60,51 @@ static void	init_fork(t_table *tab)
 	}
 }
 
-t_table	init_table(int ac, char **av)
+t_table_data *_init_data(int ac, char **av)
 {
-	t_table	tab;
+	t_table_data data;
 
-	tab.end = false;
-	tab.nb_philo = ft_atoi(av[1]);
-	tab.t_die = ft_atoi(av[2]);
-	tab.t_eat = ft_atoi(av[3]);
-	tab.t_sleep = ft_atoi(av[4]);
+	data.end = false;
+	data.nb_philo = ft_atoi(av[1]);
+	data.t_die = ft_atoi(av[2]);
+	data.t_eat = ft_atoi(av[3]);
+	data.t_sleep = ft_atoi(av[4]);
 	if (ac == 6)
 		tab.max_eat = ft_atoi(av[5]);
 	else
 		tab.max_eat = -1;
-	tab.forks = NULL;
-	tab.philos = NULL;
-	init_fork(&tab);
-	if (tab.end == true)
-		return (tab);
-	init_philo(&tab);
+	return (&data);
+}
+
+t_table init_table(int ac, char **av)
+{
+	t_table table;
+	table.data = init_data(ac, av);
+}
+
+// t_table	init_table(int ac, char **av)
+// {
+	// t_table	tab;
+// 
+	// tab.end = false;
+	// tab.nb_philo = ft_atoi(av[1]);
+	// tab.t_die = ft_atoi(av[2]);
+	// tab.t_eat = ft_atoi(av[3]);
+	// tab.t_sleep = ft_atoi(av[4]);
+	// if (ac == 6)
+		// tab.max_eat = ft_atoi(av[5]);
+	// else
+		// tab.max_eat = -1;
+	// tab.forks = NULL;
+	// tab.philos = NULL;
+	// init_fork(&tab);
+	// if (tab.end == true)
+		// return (tab);
+	// init_philo(&tab);
 	// printf("max %d\n", tab.nb_philo);
 	// printf("%d\n", tab.t_die);
 	// printf("%d\n", tab.t_eat);
 	// printf("%d\n", tab.t_sleep);
 	// printf("%d\n", tab.max_eat);
-	return (tab);
-}
+	// return (tab);
+// }
