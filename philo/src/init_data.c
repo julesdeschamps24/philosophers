@@ -3,25 +3,21 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-static t_fork	*init_fork(t_table_data data)
+static int	init_fork(t_table *table)
 {
-	int		i;
-	t_fork	*forks;
+	int	i;
 
 	i = 0;
-	forks = malloc(sizeof(t_fork) * data.nb_philo);
-	if (!forks)
+	table->fork = malloc(sizeof(t_fork) * table->data.nb_philo);
+	if (!table->fork)
+		return (error_msg(NULL, MEM_ALLOC_MSG, 0, 0));
+	while (i < table->data.nb_philo)
 	{
-		error_msg(NULL, MEM_ALLOC_MSG, 0, 0);
-		return (NULL);
-	}
-	while (i < data.nb_philo)
-	{
-		pthread_mutex_init(&forks[i].fork, NULL);
-		forks[i].id = i;
+		pthread_mutex_init(&table->fork[i].fork, NULL);
+		table->fork[i].id = i;
 		i++;
 	}
-	return (forks);
+	return (0);
 }
 
 static t_table_data	init_data(int ac, char **av)
@@ -40,17 +36,14 @@ static t_table_data	init_data(int ac, char **av)
 	return (data);
 }
 
-static void	init_philos(t_table *table)
+static int	init_philos(t_table *table)
 {
 	int	i;
 
 	i = 0;
 	table->philo = malloc(sizeof(t_philo) * table->data.nb_philo);
 	if (!table->philo)
-	{
-		error_msg(table, MEM_ALLOC_MSG, 1, 1);
-		return ;
-	}
+		return (error_msg(table, MEM_ALLOC_MSG, 1, 1));
 	table->philo[i].left_fork = &table->fork[table->data.nb_philo - 1];
 	while (i < table->data.nb_philo)
 	{
@@ -61,22 +54,22 @@ static void	init_philos(t_table *table)
 		table->philo[i].nb_meal = 0;
 		table->philo[i].id = (i + 1);
 		table->philo[i].full = false;
+		table->philo[i].data_lock = &table->data_lock;
 		if (table->data.max_eat == table->philo[i].nb_meal)
 			table->philo[i].full = true;
 		table->philo[i].last_meal = -1;
 		i++;
 	}
+	return (0);
 }
 
-t_table	init_table(int ac, char **av)
+void	init_table(t_table *table, int ac, char **av)
 {
-	t_table	table;
-
-	table.data = init_data(ac, av);
-	table.fork = init_fork(table.data);
-	if (table.fork != NULL)
-		init_philos(&table);
+	table->data = init_data(ac, av);
+	init_fork(table);
+	pthread_mutex_init(&table->data_lock, NULL);
+	if (table->fork != NULL)
+		init_philos(table);
 	else
-		table.data.end = true;
-	return (table);
+		table->data.end = true;
 }

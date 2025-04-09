@@ -10,19 +10,13 @@ static int	check_int(char *av)
 	max = "2147483647";
 	i = 0;
 	if (ft_strlen(av) > 10)
-	{
-		write(2, INT_LIMIT, sizeof(INT_LIMIT));
-		return (1);
-	}
+		return (error_msg(NULL, INT_LIMIT, 0, 0));
 	if (ft_strlen(av) == 10)
 	{
 		while (i < 10)
 		{
 			if (av[i] > max[i] && (av[i] >= '0' && av[i] <= '9'))
-			{
-				write(2, INT_LIMIT, sizeof(INT_LIMIT));
-				return (1);
-			}
+				return (error_msg(NULL, INT_LIMIT, 0, 0));
 			if (av[i] < max[i])
 				break ;
 			i++;
@@ -78,10 +72,7 @@ static int	check_digit(int ac, char **av)
 			j++;
 		if (((av[i][j] < '0' || av[i][j] > '9') && av[i][j] != '\0')
 			|| av[i][0] == '\0')
-		{
-			write(2, DIGIT_ARG, sizeof(DIGIT_ARG));
-			return (1);
-		}
+			return (error_msg(NULL, DIGIT_ARG, 0, 0));
 		i++;
 	}
 	return (0);
@@ -105,9 +96,6 @@ int	check_arg(int ac, char **av)
 	while (av[1][i] == '0')
 		i++;
 	if (av[1][i] == '\0')
-	{
-		error_msg(NULL, NB_PHILO, 0, 0);
-		return (1);
-	}
+		return (error_msg(NULL, NB_PHILO, 0, 0));
 	return (check_digit(ac, av));
 }

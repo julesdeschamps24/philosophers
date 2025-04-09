@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/04/08 16:30:35 by judescha         ###   ########.fr       */
+/*   Updated: 2025/04/09 10:54:44 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ typedef struct s_philo
 	t_fork				*right_fork;
 	t_fork				*left_fork;
 	t_table_data		*data;
+	t_mtx				*data_lock;
 	t_thr				philo;
 }						t_philo;
 
@@ -73,13 +74,14 @@ typedef struct s_table
 	t_table_data		data;
 	t_philo				*philo;
 	t_fork				*fork;
+	t_mtx				data_lock;
 }						t_table;
 
 int						check_arg(int ac, char **av);
 int						ft_atoi(const char *nptr);
 size_t					ft_strlen(const char *str);
-t_table					init_table(int ac, char **av);
-void					error_msg(void *ptr, char *msg, int floor,
+void	init_table(t_table *table, int ac, char **av);
+int error_msg(void *ptr, char *msg, int floor,
 							int under_floor);
 int						diner_sim(t_table *tab);
 void					free_tab(t_table *tab);

@@ -10,14 +10,14 @@
 
 int	main(int ac, char **av)
 {
-	t_table	tab;
+	t_table	table;
 
 	if (check_arg(ac, av) == 1)
 		return (1);
-	tab = init_table(ac, av);
-	if (tab.end == true)
+	init_table(&table, ac, av);
+	if (table.data.end == true)
 		return (1);
-	diner_sim(&tab);
-	free_tab(&tab);
+	diner_sim(&table);
+	free_tab(&table);
 	return (0);
 }

@@ -12,7 +12,7 @@ void	free_table(t_table *table, int floor)
 	table->data.end = true;
 }
 
-void	error_msg(void *ptr, char *msg, int floor, int under_floor)
+int error_msg(void *ptr, char *msg, int floor, int under_floor)
 {
 	t_table	*tab;
 
@@ -22,4 +22,5 @@ void	error_msg(void *ptr, char *msg, int floor, int under_floor)
 		tab = (t_table *)ptr;
 		free_table(tab, under_floor);
 	}
+	return (1);
 }

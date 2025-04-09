@@ -10,6 +10,7 @@ HEADER= incs/philo.h
 SRC = main.c \
 	  parsing.c \
 	  utils.c \
+	  diner.c \
 	  init_data.c \
 	  error.c \
 	  free.c \
@@ -38,7 +39,7 @@ run: all
 run2: all
 	valgrind --show-leak-kinds=all --leak-check=full ./$(NAME) $(ARGS)
 
-run3:
+run3: all
 	valgrind --tool=helgrind ./$(NAME) $(ARGS)
 clean:
 	rm -rf $(OBJ_DIR)
