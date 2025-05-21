@@ -14,10 +14,9 @@ int	main(int ac, char **av)
 
 	if (check_arg(ac, av) == 1)
 		return (1);
-	init_table(&table, ac, av);
-	if (table.data.end == true)
+	if(init_table(&table, ac, av) == 1)
 		return (1);
-	diner_sim(&table);
+	// diner_sim(&table);
 	free_tab(&table);
 	return (0);
 }

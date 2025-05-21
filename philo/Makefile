@@ -10,7 +10,6 @@ HEADER= incs/philo.h
 SRC = main.c \
 	  parsing.c \
 	  utils.c \
-	  diner.c \
 	  init_data.c \
 	  error.c \
 	  free.c \

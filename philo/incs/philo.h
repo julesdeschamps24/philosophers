@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/04/09 10:54:44 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/21 20:24:46 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,6 @@ typedef struct s_philo
 	t_thr				philo;
 }						t_philo;
 
-
 typedef struct s_table
 {
 	t_table_data		data;
@@ -80,9 +79,8 @@ typedef struct s_table
 int						check_arg(int ac, char **av);
 int						ft_atoi(const char *nptr);
 size_t					ft_strlen(const char *str);
-void	init_table(t_table *table, int ac, char **av);
-int error_msg(void *ptr, char *msg, int floor,
-							int under_floor);
+int					init_table(t_table *table, int ac, char **av);
+int						error_handler(char *err_msg, void *ptr, int floor);
 int						diner_sim(t_table *tab);
 void					free_tab(t_table *tab);
 size_t					ms_time_of_day(void);

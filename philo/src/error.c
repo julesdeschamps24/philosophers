@@ -12,15 +12,11 @@ void	free_table(t_table *table, int floor)
 	table->data.end = true;
 }
 
-int error_msg(void *ptr, char *msg, int floor, int under_floor)
+int	error_handler(char *err_msg, void *ptr, int floor)
 {
-	t_table	*tab;
-
-	write(2, msg, ft_strlen(msg));
+	if (err_msg != NULL)
+		write(2, err_msg, ft_strlen(err_msg));
 	if (floor == 1)
-	{
-		tab = (t_table *)ptr;
-		free_table(tab, under_floor);
-	}
+		free_tab((t_table *)ptr);
 	return (1);
 }
