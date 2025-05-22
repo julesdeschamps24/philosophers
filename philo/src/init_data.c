@@ -19,6 +19,27 @@ static t_table_data	data_from_input(int ac, char **av)
 	return (data);
 }
 
+static int	init_fork(t_table *table)
+{
+	int	i;
+
+	i = 0;
+	while (i < table->data.nb_philo)
+	{
+		table->fork[i].id = i;
+		if (pthread_mutex_init(&table->fork[i].fork, NULL) != 0)
+			return (destroy_mutex(&table->fork[0], (i - 1), 1));
+		i++;
+	}
+	// i = 0;
+	// while (i < table->data.nb_philo)
+	// {
+		// printf("fork: %d\n", table->fork[i].id);
+		// i++;
+	// }
+	return (0);
+}
+
 int	init_table(t_table *table, int ac, char **av)
 {
 	table->data = data_from_input(ac, av);
@@ -26,5 +47,7 @@ int	init_table(t_table *table, int ac, char **av)
 	table->fork = calloc(sizeof(t_fork), table->data.nb_philo);
 	if (table->fork == NULL || table->philo == NULL)
 		return (error_handler(MEM_ALLOC_MSG, table, 1));
+	if (init_fork(table) != 0)
+		return (error_handler(MTX_CREATE, table, 1));
 	return (0);
 }

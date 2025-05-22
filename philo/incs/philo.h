@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/21 20:24:46 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/22 08:47:04 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,10 @@
 # define MEM_ALLOC_MSG "Error: Memory allocation failed.\n"
 # define NB_PHILO "Error: Number of philosophers must be greater than 0.\n"
 # define GTOD_ERR "gettimeofday error\n"
+# define THR_CREATE "Error while creating threads\n"
+# define THR_JOIN "Error while joining threads\n"
+# define MTX_CREATE "Error during mutex initialization\n"
+# define MTX_DESTROY "Error while destroying mutex\n"
 
 typedef pthread_t		t_thr;
 
@@ -76,10 +80,12 @@ typedef struct s_table
 	t_mtx				data_lock;
 }						t_table;
 
+// int	destroy_mutex(t_mtx *mutex, int nb_destroy, int code);
+int	destroy_mutex(t_fork *mutex, int nb_destroy, int code);
 int						check_arg(int ac, char **av);
 int						ft_atoi(const char *nptr);
 size_t					ft_strlen(const char *str);
-int					init_table(t_table *table, int ac, char **av);
+int						init_table(t_table *table, int ac, char **av);
 int						error_handler(char *err_msg, void *ptr, int floor);
 int						diner_sim(t_table *tab);
 void					free_tab(t_table *tab);
