@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/22 08:47:04 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/23 01:32:18 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,14 +74,15 @@ typedef struct s_philo
 
 typedef struct s_table
 {
-	t_table_data		data;
+	t_table_data		*data;
 	t_philo				*philo;
 	t_fork				*fork;
 	t_mtx				data_lock;
 }						t_table;
 
 // int	destroy_mutex(t_mtx *mutex, int nb_destroy, int code);
-int	destroy_mutex(t_fork *mutex, int nb_destroy, int code);
+int						destroy_mutex(t_fork *head_mutex, int nb_destroy,
+							int code);
 int						check_arg(int ac, char **av);
 int						ft_atoi(const char *nptr);
 size_t					ft_strlen(const char *str);

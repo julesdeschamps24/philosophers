@@ -10,13 +10,17 @@
 
 int	main(int ac, char **av)
 {
-	t_table	table;
+	t_table			table;
+	t_table_data	data;
 
+	table.data = &data;
 	if (check_arg(ac, av) == 1)
 		return (1);
-	if(init_table(&table, ac, av) == 1)
+	if (init_table(&table, ac, av) == 1)
 		return (1);
 	// diner_sim(&table);
+	if (destroy_mutex(table.fork, (table.data->nb_philo), 0) != 0)
+		return (1);
 	free_tab(&table);
 	return (0);
 }
