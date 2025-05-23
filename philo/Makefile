@@ -11,6 +11,7 @@ SRC = main.c \
 	  parsing.c \
 	  utils.c \
 	  init_data.c \
+	  diner.c \
 	  error.c \
 	  free.c \
 
