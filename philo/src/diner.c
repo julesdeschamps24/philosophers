@@ -26,7 +26,10 @@ void	print_msg(char *action, t_philo *th)
 
 void	*monitor(void *m_ptr)
 {
+	t_monitor	m;
 
+	m = *(t_monitor *)m_ptr;
+	return (0);
 }
 
 void	*routine(void *thread)
@@ -53,21 +56,27 @@ void	*routine(void *thread)
 	return (0);
 }
 
+void	init_monitor(t_table *table, t_monitor *monitor)
+{
+	monitor->data = table->data;
+}
+
 int	diner_sim(t_table *table)
 {
-	t_thr	m;
+	t_monitor	m;
 
-	if (pthread_create(&m, NULL, &monitor, &table) != 0)
+	init_monitor(table, &m);
+	if (pthread_create(&m.thread, NULL, &monitor, &table) != 0)
 		return (error_handler(THR_CREATE, NULL, 0));
 	if (thread_create(table) != 0)
 	{
-		if (pthread_join(m, NULL) != 0)
+		if (pthread_join(m.thread, NULL) != 0)
 			error_handler(THR_JOIN, NULL, 0);
 		return (1);
 	}
 	if (thread_join(table, table->data->nb_philo) != 0)
 		return (1);
-	if (pthread_join(m, NULL) != 0)
+	if (pthread_join(m.thread, NULL) != 0)
 		error_handler(THR_JOIN, NULL, 0);
 	return (0);
 }

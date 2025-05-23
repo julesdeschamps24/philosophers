@@ -8,6 +8,7 @@
 static void	data_from_input(t_table *table, int ac, char **av)
 {
 	table->data->start = 0;
+	table->data->full = 0;
 	table->data->end = false;
 	table->data->nb_philo = ft_atoi(av[1]);
 	table->data->t_die = ft_atoi(av[2]);

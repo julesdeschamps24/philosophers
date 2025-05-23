@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/23 07:04:05 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/23 07:45:43 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ typedef struct s_fork
 typedef struct s_table_data
 {
 	size_t				start;
+	int 				full;
 	int					nb_philo;
 	int					t_die;
 	int					t_eat;
@@ -43,12 +44,12 @@ typedef struct s_table_data
 	bool				end;
 }						t_table_data;
 
+
 typedef struct s_philo
 {
 	size_t				last_meal;
 	int					nb_meal;
 	int					id;
-	bool				full;
 	t_fork				*right_fork;
 	t_fork				*left_fork;
 	t_table_data		*data;
@@ -56,6 +57,15 @@ typedef struct s_philo
 	t_mtx				*print_lock;
 	t_thr				philo;
 }						t_philo;
+
+typedef struct s_monitor
+{
+	t_thr               thread;
+	t_table_data		*data;
+	// t_philo				*philo;
+	// t_mtx				*data_lock;
+	// t_mtx				*print_lock;
+}		t_monitor;
 
 typedef struct s_table
 {
@@ -66,7 +76,6 @@ typedef struct s_table
 	t_mtx				print_lock;
 }						t_table;
 
-// int	destroy_mutex(t_mtx *mutex, int nb_destroy, int code);
 int						destroy_mutex(t_fork *head_mutex, int nb_destroy,
 							int code);
 int						check_arg(int ac, char **av);
