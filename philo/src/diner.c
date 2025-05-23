@@ -20,10 +20,14 @@ void print_msg(char *action, t_philo *th)
 	pthread_mutex_unlock(th->print_lock);
 }
 
-void	meal_time(t_philo *th)
+void	meal_time(t_philo *th, t_mtx *big, t_mtx *small)
 {
+	pthread_mutex_lock(big);
+	pthread_mutex_lock(small);
 	print_msg(MEAL, th);
 	ms_sleep(th->data->t_eat);
+	pthread_mutex_unlock(small);
+	pthread_mutex_unlock(big);
 }
 
 void	sleep_time(t_philo *th)
@@ -50,7 +54,10 @@ void	*routine(void *thread)
 	pthread_mutex_unlock(th.data_lock);
 	while (i < th.data->max_eat || th.data->max_eat == -1)
 	{
-		meal_time(&th);
+		if(th.left_fork->id > th.right_fork->id)
+			meal_time(&th, &th.left_fork->fork, &th.right_fork->fork);
+		else
+			meal_time(&th, &th.right_fork->fork, &th.left_fork->fork);
 		sleep_time(&th);
 		thinking_about_good_old_time(&th);
 		i++;
