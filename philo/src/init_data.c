@@ -33,16 +33,21 @@ static int	init_fork(t_table *table)
 	return (0);
 }
 
+// left_fork = id - 1
+// right fork = id
+
 static int	init_philo(t_table *table)
 {
-	int i;
+	int	i;
 
 	i = 0;
-	table->philo[0].id = 1;
-	table->philo[(table->data->nb_philo - 1)].id = (table->data->nb_philo - 1);
-	while(i < table->data->nb_philo)
+	table->philo[0].left_fork = &table->fork[(table->data->nb_philo - 1)];
+	while (i < table->data->nb_philo)
 	{
-		printf("%d\n", table->philo[i].id);
+		table->philo[i].id = (i + 1);
+		if (i > 0)
+			table->philo[i].left_fork = &table->fork[i - 1];
+		table->philo[i].right_fork = &table->fork[i];
 		i++;
 	}
 	return (0);
