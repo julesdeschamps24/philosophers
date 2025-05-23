@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/23 05:08:57 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/23 05:27:26 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,11 @@
 # define THR_JOIN "Error while joining threads\n"
 # define MTX_CREATE "Error during mutex initialization\n"
 # define MTX_DESTROY "Error while destroying mutex\n"
+# define FORK "has taken a fork\n"
+# define MEAL "is eating\n"
+# define SLEEP "is sleeping\n"
+# define THINK "is thinking\n"
+# define RIP "died\n"
 
 typedef pthread_t		t_thr;
 
