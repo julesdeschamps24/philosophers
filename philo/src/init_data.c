@@ -84,11 +84,11 @@ int	init_table(t_table *table, int ac, char **av)
 
 	i = 0;
 	data_from_input(table, ac, av);
-	table->philo = calloc(sizeof(t_philo), table->data->nb_philo);
-	table->fork = calloc(sizeof(t_fork), table->data->nb_philo);
+	table->philo = ft_calloc(sizeof(t_philo), table->data->nb_philo);
+	table->fork = ft_calloc(sizeof(t_fork), table->data->nb_philo);
 	while (table->philo != NULL)
 	{
-		table->philo[i].last_meal = calloc(sizeof(size_t), 1);
+		table->philo[i].last_meal = ft_calloc(sizeof(size_t), 1);
 		if (i == (table->data->nb_philo - 1)
 			|| table->philo[i].last_meal == NULL)
 			break ;

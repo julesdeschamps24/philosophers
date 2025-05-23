@@ -28,7 +28,7 @@ int	routine(t_philo *th, int i)
 		meal_time(th, &th->left_fork->fork, &th->right_fork->fork);
 	else
 		meal_time(th, &th->right_fork->fork, &th->left_fork->fork);
-	if (i >= (th->data->max_eat - 1) && i > -1)
+	if (i >= (th->data->max_eat - 1) && th->data->max_eat > -1)
 		return (1);
 	if (check_end(th) == 1)
 		return (1);
