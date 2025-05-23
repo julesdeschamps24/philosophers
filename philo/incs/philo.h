@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/23 04:14:49 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/23 05:08:57 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ typedef pthread_t		t_thr;
 
 typedef pthread_mutex_t	t_mtx;
 
-
 typedef struct s_fork
 {
 	t_mtx				fork;
@@ -68,6 +67,7 @@ typedef struct s_philo
 	t_fork				*left_fork;
 	t_table_data		*data;
 	t_mtx				*data_lock;
+	t_mtx				*print_lock;
 	t_thr				philo;
 }						t_philo;
 
@@ -77,6 +77,7 @@ typedef struct s_table
 	t_philo				*philo;
 	t_fork				*fork;
 	t_mtx				data_lock;
+	t_mtx				print_lock;
 }						t_table;
 
 // int	destroy_mutex(t_mtx *mutex, int nb_destroy, int code);
@@ -89,7 +90,10 @@ int						init_table(t_table *table, int ac, char **av);
 int						error_handler(char *err_msg, void *ptr, int floor);
 int						diner_sim(t_table *tab);
 void					free_tab(t_table *tab);
+int						thread_join(t_table *table, int nb_join);
+int						thread_create(t_table *table);
 size_t					ms_time_of_day(void);
 void					ms_sleep(size_t ms);
+void	*routine(void *thread);
 
 #endif

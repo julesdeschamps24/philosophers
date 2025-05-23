@@ -11,6 +11,7 @@ SRC = main.c \
 	  parsing.c \
 	  utils.c \
 	  init_data.c \
+	  thread_func.c \
 	  diner.c \
 	  error.c \
 	  free.c \
@@ -19,7 +20,7 @@ OBJ = $(SRC:.c=.o)
 
 OBJS = $(addprefix $(OBJ_DIR), $(OBJ))
 
-ARGS = 5 200 200 200 7  
+ARGS = 5 1000 200 200 7  
 
 all: $(NAME)
 
