@@ -9,7 +9,7 @@ HEADER= incs/philo.h
 
 SRC = main.c \
 	  parsing.c \
-	  utils.c \
+	  time_utils.c \
 	  lib_utils.c \
 	  init_data.c \
 	  thread_func.c \
