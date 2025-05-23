@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/23 01:32:18 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/23 04:14:49 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ typedef pthread_t		t_thr;
 
 typedef pthread_mutex_t	t_mtx;
 
-// on va suppr cette struct et faire uniqument un tableau de fork
 
 typedef struct s_fork
 {
