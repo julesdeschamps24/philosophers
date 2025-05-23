@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/23 06:56:41 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/23 07:04:05 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,5 +81,6 @@ void					print_msg(char *action, t_philo *th);
 void					meal_time(t_philo *th, t_mtx *big, t_mtx *small);
 void					sleep_time(t_philo *th);
 void					thinking_about_good_old_time(t_philo *th);
+void	*monitor(void *m_ptr);
 
 #endif

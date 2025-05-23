@@ -1,5 +1,5 @@
-#include "philo.h"
 #include "message.h"
+#include "philo.h"
 #include "utils.h"
 #include <bits/types/struct_timeval.h>
 #include <pthread.h>
@@ -10,7 +10,7 @@
 #include <time.h>
 #include <unistd.h>
 
-//faire un write int pour acceler le programme
+// faire un write int pour acceler le programme
 
 void	print_msg(char *action, t_philo *th)
 {
@@ -22,6 +22,11 @@ void	print_msg(char *action, t_philo *th)
 	pthread_mutex_lock(th->print_lock);
 	printf("%d %d %s", time, th->id, action);
 	pthread_mutex_unlock(th->print_lock);
+}
+
+void	*monitor(void *m_ptr)
+{
+
 }
 
 void	*routine(void *thread)
@@ -50,9 +55,19 @@ void	*routine(void *thread)
 
 int	diner_sim(t_table *table)
 {
+	t_thr	m;
+
+	if (pthread_create(&m, NULL, &monitor, &table) != 0)
+		return (error_handler(THR_CREATE, NULL, 0));
 	if (thread_create(table) != 0)
+	{
+		if (pthread_join(m, NULL) != 0)
+			error_handler(THR_JOIN, NULL, 0);
 		return (1);
+	}
 	if (thread_join(table, table->data->nb_philo) != 0)
 		return (1);
+	if (pthread_join(m, NULL) != 0)
+		error_handler(THR_JOIN, NULL, 0);
 	return (0);
 }

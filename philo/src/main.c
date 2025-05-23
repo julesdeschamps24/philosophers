@@ -20,8 +20,7 @@ int	main(int ac, char **av)
 		return (1);
 	if (init_table(&table, ac, av) != 0)
 		return (1);
-	if(diner_sim(&table) != 0)
-		return (1);
+	diner_sim(&table);
 	if (destroy_mutex(table.fork, (table.data->nb_philo), 0) != 0)
 		return (1);
 	free_tab(&table);
