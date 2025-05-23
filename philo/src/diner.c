@@ -29,6 +29,8 @@ void	*monitor(void *m_ptr)
 	t_monitor	m;
 
 	m = *(t_monitor *)m_ptr;
+	pthread_mutex_lock(m.data_lock);
+	pthread_mutex_unlock(m.data_lock);
 	return (0);
 }
 
@@ -59,6 +61,9 @@ void	*routine(void *thread)
 void	init_monitor(t_table *table, t_monitor *monitor)
 {
 	monitor->data = table->data;
+	monitor->philo = table->philo;
+	monitor->print_lock = &table->print_lock;
+	monitor->data_lock = &table->data_lock;
 }
 
 int	diner_sim(t_table *table)
@@ -66,7 +71,7 @@ int	diner_sim(t_table *table)
 	t_monitor	m;
 
 	init_monitor(table, &m);
-	if (pthread_create(&m.thread, NULL, &monitor, &table) != 0)
+	if (pthread_create(&m.thread, NULL, &monitor, &m) != 0)
 		return (error_handler(THR_CREATE, NULL, 0));
 	if (thread_create(table) != 0)
 	{
