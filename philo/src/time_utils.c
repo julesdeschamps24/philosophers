@@ -1,8 +1,7 @@
-#include "philo.h"
 #include "message.h"
+#include "philo.h"
 #include "unistd.h"
 #include <stddef.h>
-
 
 size_t	ms_time_of_day(void)
 {
@@ -13,10 +12,6 @@ size_t	ms_time_of_day(void)
 		write(2, GTOD_ERR, sizeof(GTOD_ERR));
 		return (-1);
 	}
-	// printf("sec: %zu\n", tv.tv_sec);
-	// printf("usec: %zu\n", tv.tv_usec);
-	// printf("ms sec: %zu\n", (((tv.tv_sec % 10000) * 1000) + tv.tv_usec
-	// / 1000));
 	return (((tv.tv_sec % 10000) * 1000) + tv.tv_usec / 1000);
 }
 

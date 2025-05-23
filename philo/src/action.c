@@ -1,5 +1,5 @@
-#include "philo.h"
 #include "message.h"
+#include "philo.h"
 #include "utils.h"
 #include <bits/types/struct_timeval.h>
 #include <pthread.h>
@@ -10,13 +10,17 @@
 #include <time.h>
 #include <unistd.h>
 
+//soit une fonction qui fait la soustraction du temps 
+// soit voir avec les last meals
+
 void	meal_time(t_philo *th, t_mtx *big, t_mtx *small)
 {
 	pthread_mutex_lock(big);
-	print_msg(FORK, th);
+	// pthread_mutex_lock(th->data_lock);
+	print_msg(FORK, th, false);
 	pthread_mutex_lock(small);
-	print_msg(FORK, th);
-	print_msg(MEAL, th);
+	print_msg(FORK, th, false);
+	print_msg(MEAL, th, false);
 	ms_sleep(th->data->t_eat);
 	pthread_mutex_unlock(small);
 	pthread_mutex_unlock(big);
@@ -27,11 +31,11 @@ void	meal_time(t_philo *th, t_mtx *big, t_mtx *small)
 
 void	sleep_time(t_philo *th)
 {
-	print_msg(SLEEP, th);
+	print_msg(SLEEP, th, false);
 	ms_sleep(th->data->t_sleep);
 }
 
 void	thinking_about_good_old_time(t_philo *th)
 {
-	print_msg(THINK, th);
+	print_msg(THINK, th, false);
 }

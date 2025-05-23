@@ -22,10 +22,9 @@ static void	check_last_meal(t_monitor *monitor)
 		if (last_meal > (size_t)monitor->data->t_die
 			&& *(monitor->philo[i].last_meal) > 0)
 		{
-			pthread_mutex_unlock(monitor->data_lock);
-			print_msg(RIP, &monitor->philo[i]);
-			pthread_mutex_lock(monitor->data_lock);
 			monitor->data->end = true;
+			print_msg(RIP, &monitor->philo[i], true);
+			break ;
 		}
 		i++;
 	}

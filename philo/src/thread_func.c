@@ -17,7 +17,7 @@ int	thread_join(t_table *table, int nb_join)
 	while (i < nb_join)
 	{
 		if (pthread_join(table->philo[i].philo, NULL) != 0)
-			return (error_handler(THR_JOIN, table, 1));
+			return (error_handler(THR_JOIN, NULL, 0));
 		i++;
 	}
 	return (0);
@@ -34,7 +34,7 @@ int	thread_create(t_table *table)
 				&table->philo[i]) != 0)
 		{
 			thread_join(table, i);
-			return (error_handler(THR_CREATE, table, 1));
+			return (error_handler(THR_CREATE, NULL, 0));
 		}
 		i++;
 	}

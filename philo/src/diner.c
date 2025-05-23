@@ -12,13 +12,15 @@
 
 // faire un write int pour acceler le programme
 
-void	print_msg(char *action, t_philo *th)
+void	print_msg(char *action, t_philo *th, bool already_lock)
 {
 	int	time;
 
-	pthread_mutex_lock(th->data_lock);
+	if (already_lock == false)
+		pthread_mutex_lock(th->data_lock);
 	time = ms_time_of_day() - th->data->start;
-	pthread_mutex_unlock(th->data_lock);
+	if (already_lock == false)
+		pthread_mutex_unlock(th->data_lock);
 	pthread_mutex_lock(th->print_lock);
 	printf("%d %d %s", time, th->id, action);
 	pthread_mutex_unlock(th->print_lock);

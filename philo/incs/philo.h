@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/23 10:47:22 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/23 11:45:50 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,11 +85,11 @@ void					free_table(t_table *table, int size);
 int						thread_join(t_table *table, int nb_join);
 int						thread_create(t_table *table);
 void					*diner(void *thread);
-void					print_msg(char *action, t_philo *th);
 void					meal_time(t_philo *th, t_mtx *big, t_mtx *small);
 void					sleep_time(t_philo *th);
 void					thinking_about_good_old_time(t_philo *th);
 void					*monitor(void *m_ptr);
 void					init_monitor(t_table *table, t_monitor *monitor);
+void					print_msg(char *action, t_philo *th, bool already_lock);
 
 #endif
