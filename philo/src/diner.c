@@ -1,4 +1,5 @@
 #include "philo.h"
+#include "message.h"
 #include "utils.h"
 #include <bits/types/struct_timeval.h>
 #include <pthread.h>

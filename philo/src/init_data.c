@@ -1,4 +1,5 @@
 #include "philo.h"
+#include "message.h"
 #include "utils.h"
 #include "pthread.h"
 #include <stdio.h>

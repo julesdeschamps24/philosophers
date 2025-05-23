@@ -1,5 +1,6 @@
 #include "philo.h"
 #include "utils.h"
+#include "message.h"
 #include <stdio.h>
 #include <unistd.h>
 
