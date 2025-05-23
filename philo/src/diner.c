@@ -24,30 +24,6 @@ void	print_msg(char *action, t_philo *th)
 	pthread_mutex_unlock(th->print_lock);
 }
 
-void	meal_time(t_philo *th, t_mtx *big, t_mtx *small)
-{
-	pthread_mutex_lock(big);
-	print_msg(FORK, th);
-	pthread_mutex_lock(small);
-	print_msg(FORK, th);
-	print_msg(MEAL, th);
-	ms_sleep(th->data->t_eat);
-	pthread_mutex_unlock(small);
-	pthread_mutex_unlock(big);
-	th->last_meal = ms_time_of_day();
-}
-
-void	sleep_time(t_philo *th)
-{
-	print_msg(SLEEP, th);
-	ms_sleep(th->data->t_sleep);
-}
-
-void	thinking_about_good_old_time(t_philo *th)
-{
-	print_msg(THINK, th);
-}
-
 void	*routine(void *thread)
 {
 	int		i;

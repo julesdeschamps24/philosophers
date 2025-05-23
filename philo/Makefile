@@ -14,6 +14,7 @@ SRC = main.c \
 	  init_data.c \
 	  thread_func.c \
 	  diner.c \
+	  action.c \
 	  error.c \
 	  free.c \
 
