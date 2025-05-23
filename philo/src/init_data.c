@@ -71,6 +71,14 @@ static int	init_philo(t_table *table)
 	return (0);
 }
 
+void	init_monitor(t_table *table, t_monitor *monitor)
+{
+	monitor->data = table->data;
+	monitor->philo = table->philo;
+	monitor->print_lock = &table->print_lock;
+	monitor->data_lock = &table->data_lock;
+}
+
 int	init_table(t_table *table, int ac, char **av)
 {
 	data_from_input(table, ac, av);

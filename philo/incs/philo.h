@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/23 09:02:51 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/23 10:19:49 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ typedef struct s_fork
 typedef struct s_table_data
 {
 	size_t				start;
-	int 				full;
+	int					full;
 	int					nb_philo;
 	int					t_die;
 	int					t_eat;
@@ -43,7 +43,6 @@ typedef struct s_table_data
 	int					max_eat;
 	bool				end;
 }						t_table_data;
-
 
 typedef struct s_philo
 {
@@ -60,12 +59,12 @@ typedef struct s_philo
 
 typedef struct s_monitor
 {
-	t_thr               thread;
+	t_thr				thread;
 	t_table_data		*data;
 	t_philo				*philo;
 	t_mtx				*data_lock;
 	t_mtx				*print_lock;
-}		t_monitor;
+}						t_monitor;
 
 typedef struct s_table
 {
@@ -85,11 +84,12 @@ int						diner_sim(t_table *tab);
 void					free_tab(t_table *tab);
 int						thread_join(t_table *table, int nb_join);
 int						thread_create(t_table *table);
-void					*routine(void *thread);
+void					*diner(void *thread);
 void					print_msg(char *action, t_philo *th);
 void					meal_time(t_philo *th, t_mtx *big, t_mtx *small);
 void					sleep_time(t_philo *th);
 void					thinking_about_good_old_time(t_philo *th);
-void	*monitor(void *m_ptr);
+void					*monitor(void *m_ptr);
+void					init_monitor(t_table *table, t_monitor *monitor);
 
 #endif

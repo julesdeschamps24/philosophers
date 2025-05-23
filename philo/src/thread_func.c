@@ -30,7 +30,7 @@ int	thread_create(t_table *table)
 	i = 0;
 	while (i < table->data->nb_philo)
 	{
-		if (pthread_create(&table->philo[i].philo, NULL, &routine,
+		if (pthread_create(&table->philo[i].philo, NULL, &diner,
 				&table->philo[i]) != 0)
 		{
 			thread_join(table, i);

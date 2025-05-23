@@ -12,6 +12,8 @@ SRC = main.c \
 	  time_utils.c \
 	  lib_utils.c \
 	  init_data.c \
+	  diner_threads.c \
+	  monitor.c \
 	  thread_func.c \
 	  diner.c \
 	  action.c \
@@ -37,7 +39,7 @@ $(OBJ_DIR):
 	mkdir -p obj
 
 run: all
-	./$(NAME) $(ARGS) | grep eating | wc -l
+	./$(NAME) $(ARGS) 
 
 run2: all
 	valgrind --show-leak-kinds=all --leak-check=full ./$(NAME) $(ARGS)
