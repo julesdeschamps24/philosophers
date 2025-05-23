@@ -8,9 +8,11 @@
 #include <time.h>
 #include <unistd.h>
 
-void print_msg(char *action, t_philo *th)
+//faire un write int pour acceler le programme
+
+void	print_msg(char *action, t_philo *th)
 {
-	int time;
+	int	time;
 
 	pthread_mutex_lock(th->data_lock);
 	time = ms_time_of_day() - th->data->start;
@@ -23,11 +25,14 @@ void print_msg(char *action, t_philo *th)
 void	meal_time(t_philo *th, t_mtx *big, t_mtx *small)
 {
 	pthread_mutex_lock(big);
+	print_msg(FORK, th);
 	pthread_mutex_lock(small);
+	print_msg(FORK, th);
 	print_msg(MEAL, th);
 	ms_sleep(th->data->t_eat);
 	pthread_mutex_unlock(small);
 	pthread_mutex_unlock(big);
+	// update_philo(th);
 }
 
 void	sleep_time(t_philo *th)
@@ -36,7 +41,7 @@ void	sleep_time(t_philo *th)
 	ms_sleep(th->data->t_sleep);
 }
 
-void 	thinking_about_good_old_time(t_philo *th)
+void	thinking_about_good_old_time(t_philo *th)
 {
 	print_msg(THINK, th);
 }
@@ -49,12 +54,12 @@ void	*routine(void *thread)
 	i = 0;
 	th = *(t_philo *)thread;
 	pthread_mutex_lock(th.data_lock);
-	if(th.data->start == 0)
+	if (th.data->start == 0)
 		th.data->start = ms_time_of_day();
 	pthread_mutex_unlock(th.data_lock);
 	while (i < th.data->max_eat || th.data->max_eat == -1)
 	{
-		if(th.left_fork->id > th.right_fork->id)
+		if (th.left_fork->id > th.right_fork->id)
 			meal_time(&th, &th.left_fork->fork, &th.right_fork->fork);
 		else
 			meal_time(&th, &th.right_fork->fork, &th.left_fork->fork);
