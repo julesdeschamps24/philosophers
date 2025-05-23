@@ -24,19 +24,18 @@ void	print_msg(char *action, t_philo *th)
 	pthread_mutex_unlock(th->print_lock);
 }
 
-void check_last_meal(t_monitor *monitor)
+void	check_last_meal(t_monitor *monitor)
 {
-	int i;
-	size_t last_meal;
+	int		i;
+	size_t	last_meal;
 
 	i = 0;
-	while(i < monitor->data->nb_philo)
+	while (i < monitor->data->nb_philo)
 	{
-		// last_meal = (ms_time_of_day() - *(monitor->last_meal[i]));
-		// pthread_mutex_lock(monitor->print_lock);
-		// printf("last_meal %zu| %p\n", ms_time_of_day(), monitor->last_meal[i]);
-		// pthread_mutex_unlock(monitor->print_lock);
-		// usleep(1000000);
+		last_meal = (ms_time_of_day() - *(monitor->philo[i].last_meal));
+		if (last_meal > (size_t)monitor->data->t_die
+			&& *(monitor->philo[i].last_meal) > 0)
+			monitor->data->end = true;
 		i++;
 	}
 }
@@ -50,13 +49,13 @@ void	*monitor(void *m_ptr)
 	{
 		pthread_mutex_lock(m.data_lock);
 		check_last_meal(&m);
-		if(m.data->full == m.data->nb_philo || m.data->end == true)
+		if (m.data->full == m.data->nb_philo || m.data->end == true)
 		{
 			pthread_mutex_unlock(m.data_lock);
-			break;
+			break ;
 		}
 		pthread_mutex_unlock(m.data_lock);
-		usleep(200);
+		usleep(100);
 	}
 	return (0);
 }
@@ -72,16 +71,37 @@ void	*routine(void *thread)
 	if (th.data->start == 0)
 		th.data->start = ms_time_of_day();
 	pthread_mutex_unlock(th.data_lock);
-	while (1)
+	while (i < th.data->max_eat || th.data->max_eat == -1)
 	{
 		if (th.left_fork->id > th.right_fork->id)
 			meal_time(&th, &th.left_fork->fork, &th.right_fork->fork);
 		else
 			meal_time(&th, &th.right_fork->fork, &th.left_fork->fork);
-		if(i >= (th.data->max_eat - 1) && i > -1)
+		if (i >= (th.data->max_eat - 1) && i > -1)
+			break ;
+		pthread_mutex_lock(th.data_lock);
+		if(th.data->end == true)
+		{
+			pthread_mutex_unlock(th.data_lock);
 			break;
+		}
+		pthread_mutex_unlock(th.data_lock);
 		sleep_time(&th);
+		pthread_mutex_lock(th.data_lock);
+		if(th.data->end == true)
+		{
+			pthread_mutex_unlock(th.data_lock);
+			break;
+		}
+		pthread_mutex_unlock(th.data_lock);
 		thinking_about_good_old_time(&th);
+		pthread_mutex_lock(th.data_lock);
+		if(th.data->end == true)
+		{
+			pthread_mutex_unlock(th.data_lock);
+			break;
+		}
+		pthread_mutex_unlock(th.data_lock);
 		i++;
 	}
 	pthread_mutex_lock(th.data_lock);

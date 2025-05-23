@@ -37,13 +37,14 @@ $(OBJ_DIR):
 	mkdir -p obj
 
 run: all
-	./$(NAME) $(ARGS)
+	./$(NAME) $(ARGS) | grep eating | wc -l
 
 run2: all
 	valgrind --show-leak-kinds=all --leak-check=full ./$(NAME) $(ARGS)
 
 run3: all
 	valgrind --tool=helgrind ./$(NAME) $(ARGS)
+
 clean:
 	rm -rf $(OBJ_DIR)
 

@@ -2,6 +2,7 @@
 #include "message.h"
 #include "utils.h"
 #include "pthread.h"
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -59,6 +60,7 @@ static int	init_philo(t_table *table)
 	{
 		table->philo[i].data = table->data;
 		table->philo[i].data_lock = &table->data_lock;
+		table->philo[i].last_meal = ft_calloc(sizeof(size_t), 1);
 		table->philo[i].print_lock = &table->print_lock;
 		table->philo[i].id = (i + 1);
 		if (i > 0)

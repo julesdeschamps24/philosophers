@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/23 08:08:37 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/23 09:02:51 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ typedef struct s_table_data
 
 typedef struct s_philo
 {
-	size_t				last_meal;
+	size_t				*last_meal;
 	int					nb_meal;
 	int					id;
 	t_fork				*right_fork;
