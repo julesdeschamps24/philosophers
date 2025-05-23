@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/23 10:19:49 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/23 10:47:22 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,9 +79,9 @@ int						destroy_mutex(t_fork *head_mutex, int nb_destroy,
 							int code);
 int						check_arg(int ac, char **av);
 int						init_table(t_table *table, int ac, char **av);
-int						error_handler(char *err_msg, void *ptr, int floor);
+int						error_handler(char *err_msg, t_table *ptr, int size);
 int						diner_sim(t_table *tab);
-void					free_tab(t_table *tab);
+void					free_table(t_table *table, int size);
 int						thread_join(t_table *table, int nb_join);
 int						thread_create(t_table *table);
 void					*diner(void *thread);

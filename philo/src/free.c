@@ -5,10 +5,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void	free_tab(t_table *tab)
+void	free_table(t_table *table, int size)
 {
-	free(tab->fork);
-	free(tab->philo);
+	int i;
+
+	i = 0;
+	while(i < size)
+	{
+		free(table->philo[i].last_meal);
+		i++;
+	}
+	free(table->fork);
+	free(table->philo);
 }
 
 int	destroy_mutex(t_fork *head_mutex, int nb_destroy, int code)

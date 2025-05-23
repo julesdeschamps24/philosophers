@@ -27,6 +27,6 @@ int	main(int ac, char **av)
 		if (destroy_mutex(table.fork, (table.data->nb_philo), 0) != 0)
 			return (1);
 	}
-	free_tab(&table);
+	free_table(&table, table.data->nb_philo);
 	return (0);
 }

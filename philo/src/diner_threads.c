@@ -38,7 +38,6 @@ int	routine(t_philo *th, int i)
 	thinking_about_good_old_time(th);
 	if (check_end(th) == 1)
 		return (1);
-	pthread_mutex_unlock(th->data_lock);
 	return (0);
 }
 

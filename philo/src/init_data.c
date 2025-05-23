@@ -1,7 +1,7 @@
-#include "philo.h"
 #include "message.h"
-#include "utils.h"
+#include "philo.h"
 #include "pthread.h"
+#include "utils.h"
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -60,7 +60,6 @@ static int	init_philo(t_table *table)
 	{
 		table->philo[i].data = table->data;
 		table->philo[i].data_lock = &table->data_lock;
-		table->philo[i].last_meal = ft_calloc(sizeof(size_t), 1);
 		table->philo[i].print_lock = &table->print_lock;
 		table->philo[i].id = (i + 1);
 		if (i > 0)
@@ -81,11 +80,23 @@ void	init_monitor(t_table *table, t_monitor *monitor)
 
 int	init_table(t_table *table, int ac, char **av)
 {
+	int	i;
+
+	i = 0;
 	data_from_input(table, ac, av);
 	table->philo = calloc(sizeof(t_philo), table->data->nb_philo);
 	table->fork = calloc(sizeof(t_fork), table->data->nb_philo);
-	if (table->fork == NULL || table->philo == NULL)
-		return (error_handler(MEM_ALLOC_MSG, table, 1));
+	while (table->philo != NULL)
+	{
+		table->philo[i].last_meal = calloc(sizeof(size_t), 1);
+		if (i == (table->data->nb_philo - 1)
+			|| table->philo[i].last_meal == NULL)
+			break ;
+		i++;
+	}
+	if (table->fork == NULL || table->philo == NULL
+		|| table->philo[i].last_meal == NULL)
+		return (error_handler(MEM_ALLOC_MSG, table, i));
 	if (init_fork(table) != 0)
 		return (error_handler(MTX_CREATE, table, 1));
 	init_philo(table);
