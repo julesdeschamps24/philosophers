@@ -8,17 +8,20 @@
 #include <time.h>
 #include <unistd.h>
 
+//checker si tous les mutex sont bien initialiser
+
 int	main(int ac, char **av)
 {
 	t_table			table;
 	t_table_data	data;
 
 	table.data = &data;
-	if (check_arg(ac, av) == 1)
+	if (check_arg(ac, av) != 0)
 		return (1);
-	if (init_table(&table, ac, av) == 1)
+	if (init_table(&table, ac, av) != 0)
 		return (1);
-	// diner_sim(&table);
+	if(diner_sim(&table) != 0)
+		return (1);
 	if (destroy_mutex(table.fork, (table.data->nb_philo), 0) != 0)
 		return (1);
 	free_tab(&table);

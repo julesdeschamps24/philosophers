@@ -30,11 +30,14 @@ static int	init_fork(t_table *table)
 			return (destroy_mutex(&table->fork[0], (i - 1), 1));
 		i++;
 	}
+	if (pthread_mutex_init(&table->data_lock, NULL) != 0)
+		return (destroy_mutex(&table->fork[0], (i - 1), 1));
 	return (0);
 }
 
 // left_fork = id - 1
 // right fork = id
+// normalement je passe le pointeur de chaque mutex mais checker si je touche a l'id si il se modifie bien
 
 static int	init_philo(t_table *table)
 {
@@ -44,6 +47,8 @@ static int	init_philo(t_table *table)
 	table->philo[0].left_fork = &table->fork[(table->data->nb_philo - 1)];
 	while (i < table->data->nb_philo)
 	{
+		table->philo[i].data = table->data;
+		table->philo[i].data_lock = &table->data_lock;
 		table->philo[i].id = (i + 1);
 		if (i > 0)
 			table->philo[i].left_fork = &table->fork[i - 1];
@@ -62,7 +67,6 @@ int	init_table(t_table *table, int ac, char **av)
 		return (error_handler(MEM_ALLOC_MSG, table, 1));
 	if (init_fork(table) != 0)
 		return (error_handler(MTX_CREATE, table, 1));
-	if (init_philo(table) != 0)
-		return (error_handler(MTX_CREATE, table, 1));
+	init_philo(table);
 	return (0);
 }
