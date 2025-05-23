@@ -24,13 +24,41 @@ void	print_msg(char *action, t_philo *th)
 	pthread_mutex_unlock(th->print_lock);
 }
 
+void check_last_meal(t_monitor *monitor)
+{
+	int i;
+	int last_meal;
+
+	i = 0;
+	while(i < monitor->data->nb_philo)
+	{
+		last_meal = ms_time_of_day() - monitor->philo[i].last_meal;
+		pthread_mutex_lock(monitor->print_lock);
+		// printf("last_meal %d\n", last_meal);
+		pthread_mutex_unlock(monitor->print_lock);
+		i++;
+	}
+}
+
 void	*monitor(void *m_ptr)
 {
 	t_monitor	m;
+	int			i;
 
 	m = *(t_monitor *)m_ptr;
-	pthread_mutex_lock(m.data_lock);
-	pthread_mutex_unlock(m.data_lock);
+	while (1)
+	{
+		i = 0;
+		pthread_mutex_lock(m.data_lock);
+		check_last_meal(&m);
+		if(m.data->full == m.data->nb_philo)
+		{
+			pthread_mutex_unlock(m.data_lock);
+			break;
+		}
+		pthread_mutex_unlock(m.data_lock);
+		usleep(200);
+	}
 	return (0);
 }
 
@@ -55,6 +83,9 @@ void	*routine(void *thread)
 		thinking_about_good_old_time(&th);
 		i++;
 	}
+	pthread_mutex_lock(th.data_lock);
+	th.data->full++;
+	pthread_mutex_unlock(th.data_lock);
 	return (0);
 }
 
