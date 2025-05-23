@@ -22,7 +22,7 @@ OBJ = $(SRC:.c=.o)
 
 OBJS = $(addprefix $(OBJ_DIR), $(OBJ))
 
-ARGS = 5 1000 200 200 7  
+ARGS = 5 1000 200 200 5
 
 all: $(NAME)
 

@@ -27,15 +27,16 @@ void	print_msg(char *action, t_philo *th)
 void check_last_meal(t_monitor *monitor)
 {
 	int i;
-	int last_meal;
+	size_t last_meal;
 
 	i = 0;
 	while(i < monitor->data->nb_philo)
 	{
-		last_meal = ms_time_of_day() - monitor->philo[i].last_meal;
-		pthread_mutex_lock(monitor->print_lock);
-		// printf("last_meal %d\n", last_meal);
-		pthread_mutex_unlock(monitor->print_lock);
+		// last_meal = (ms_time_of_day() - *(monitor->last_meal[i]));
+		// pthread_mutex_lock(monitor->print_lock);
+		// printf("last_meal %zu| %p\n", ms_time_of_day(), monitor->last_meal[i]);
+		// pthread_mutex_unlock(monitor->print_lock);
+		// usleep(1000000);
 		i++;
 	}
 }
@@ -43,15 +44,13 @@ void check_last_meal(t_monitor *monitor)
 void	*monitor(void *m_ptr)
 {
 	t_monitor	m;
-	int			i;
 
 	m = *(t_monitor *)m_ptr;
 	while (1)
 	{
-		i = 0;
 		pthread_mutex_lock(m.data_lock);
 		check_last_meal(&m);
-		if(m.data->full == m.data->nb_philo)
+		if(m.data->full == m.data->nb_philo || m.data->end == true)
 		{
 			pthread_mutex_unlock(m.data_lock);
 			break;
@@ -73,12 +72,14 @@ void	*routine(void *thread)
 	if (th.data->start == 0)
 		th.data->start = ms_time_of_day();
 	pthread_mutex_unlock(th.data_lock);
-	while (i < th.data->max_eat || th.data->max_eat == -1)
+	while (1)
 	{
 		if (th.left_fork->id > th.right_fork->id)
 			meal_time(&th, &th.left_fork->fork, &th.right_fork->fork);
 		else
 			meal_time(&th, &th.right_fork->fork, &th.left_fork->fork);
+		if(i >= (th.data->max_eat - 1) && i > -1)
+			break;
 		sleep_time(&th);
 		thinking_about_good_old_time(&th);
 		i++;
