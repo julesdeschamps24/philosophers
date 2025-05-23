@@ -8,44 +8,41 @@
 #include <time.h>
 #include <unistd.h>
 
+void	meal_time(t_philo *th)
+{
+	pthread_mutex_lock(th->print_lock);
+	printf("%d is eating\n", th->id);
+	pthread_mutex_unlock(th->print_lock);
+	ms_sleep(th->data->t_eat);
+}
+
+void	sleep_time(t_philo *th)
+{
+	pthread_mutex_lock(th->print_lock);
+	printf("%d is sleeping\n", th->id);
+	pthread_mutex_unlock(th->print_lock);
+	ms_sleep(th->data->t_sleep);
+}
+
+void 	thinking_about_good_old_time(t_philo *th)
+{
+	pthread_mutex_lock(th->print_lock);
+	printf("%d is sleeping\n", th->id);
+	pthread_mutex_unlock(th->print_lock);
+}
+
 void	*routine(void *thread)
 {
+	int		i;
 	t_philo	th;
 
+	i = 0;
 	th = *(t_philo *)thread;
-	pthread_mutex_lock(th.data_lock);
-	printf("%d\n", th.id);
-	pthread_mutex_unlock(th.data_lock);
-	return (0);
-}
-
-int	thread_join(t_table *table, int nb_join)
-{
-	int	i;
-
-	i = 0;
-	while (i < nb_join)
+	while (i < th.data->max_eat || th.data->max_eat == -1)
 	{
-		if (pthread_join(table->philo[i].philo, NULL) != 0)
-			return (error_handler(THR_JOIN, table, 1));
-		i++;
-	}
-	return (0);
-}
-
-int	thread_create(t_table *table)
-{
-	int	i;
-
-	i = 0;
-	while (i < table->data->nb_philo)
-	{
-		if (pthread_create(&table->philo[i].philo, NULL, &routine,
-				&table->philo[i]) != 0)
-		{
-			thread_join(table, i);
-			return (error_handler(THR_CREATE, table, 1));
-		}
+		meal_time(&th);
+		sleep_time(&th);
+		thinking_about_good_old_time(&th);
 		i++;
 	}
 	return (0);

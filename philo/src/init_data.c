@@ -32,6 +32,12 @@ static int	init_fork(t_table *table)
 	}
 	if (pthread_mutex_init(&table->data_lock, NULL) != 0)
 		return (destroy_mutex(&table->fork[0], (i - 1), 1));
+	if (pthread_mutex_init(&table->print_lock, NULL) != 0)
+	{
+		if (pthread_mutex_destroy(&table->data_lock) != 0)
+			error_handler(MTX_DESTROY, NULL, 0);
+		return (destroy_mutex(&table->fork[0], (i - 1), 1));
+	}
 	return (0);
 }
 
@@ -49,6 +55,7 @@ static int	init_philo(t_table *table)
 	{
 		table->philo[i].data = table->data;
 		table->philo[i].data_lock = &table->data_lock;
+		table->philo[i].print_lock = &table->print_lock;
 		table->philo[i].id = (i + 1);
 		if (i > 0)
 			table->philo[i].left_fork = &table->fork[i - 1];
