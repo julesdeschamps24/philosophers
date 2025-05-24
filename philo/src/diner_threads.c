@@ -56,7 +56,7 @@ void	*diner(void *thread)
 	if (th.data->start == 0)
 		th.data->start = ms_time_of_day();
 	pthread_mutex_unlock(th.data_lock);
-	while (i < th.data->max_eat || th.data->max_eat == -1)
+	while (1)
 	{
 		if (routine(&th, i) == 1)
 			break ;

@@ -41,11 +41,12 @@ void	*monitor(void *m_ptr)
 		check_last_meal(&m);
 		if (m.data->full == m.data->nb_philo || m.data->end == true)
 		{
+			m.data->end = true;
 			pthread_mutex_unlock(m.data_lock);
 			break ;
 		}
 		pthread_mutex_unlock(m.data_lock);
-		usleep(100);
+		usleep(200);
 	}
 	return (0);
 }
