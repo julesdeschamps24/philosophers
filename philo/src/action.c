@@ -42,9 +42,6 @@ void	meal_time(t_philo *th, t_fork *big, t_fork *small)
 		print_msg(FORK, th, false);
 	if (check_end(th) == 0)
 		print_msg(MEAL, th, false);
-	pthread_mutex_lock(th->data_lock);
-	*(th->last_meal) = ms_time_of_day();
-	pthread_mutex_unlock(th->data_lock);
 	if (check_end(th) == 0)
 		ms_sleep(th->data->t_eat);
 	pthread_mutex_lock(th->data_lock);
