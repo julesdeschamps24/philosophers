@@ -70,7 +70,7 @@ void	*monitor(void *m_ptr)
 			break ;
 		}
 		pthread_mutex_unlock(m.dead_lock);
-		usleep(200);
+		usleep(100);
 	}
 	return (0);
 }

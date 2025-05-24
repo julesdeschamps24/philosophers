@@ -30,6 +30,19 @@ int	is_philo_alone(t_philo *th, t_fork *big, t_fork *small)
 	return (0);
 }
 
+void	is_he_really_full(t_philo *th)
+{
+	pthread_mutex_lock(th->data_lock);
+	th->nb_meal++;
+	pthread_mutex_unlock(th->data_lock);
+	if (th->nb_meal == (th->data->max_eat - 1) && th->data->max_eat > -1)
+	{
+		pthread_mutex_lock(th->data_lock);
+		th->data->full++;
+		pthread_mutex_unlock(th->data_lock);
+	}
+}
+
 void	meal_time(t_philo *th, t_fork *big, t_fork *small)
 {
 	pthread_mutex_lock(&big->fork);
@@ -41,7 +54,10 @@ void	meal_time(t_philo *th, t_fork *big, t_fork *small)
 	if (check_end(th) == 0)
 		print_msg(FORK, th, false);
 	if (check_end(th) == 0)
-		print_msg(MEAL, th, false);
+	{
+		is_he_really_full(th);
+		print_msg(MEAL, th, true);
+	}
 	if (check_end(th) == 0)
 		protect_ms_sleep(th->data->t_eat, th);
 	pthread_mutex_lock(th->data_lock);
