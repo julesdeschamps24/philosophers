@@ -1,19 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   action.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/24 09:30:04 by judescha          #+#    #+#             */
+/*   Updated: 2025/05/24 09:37:39 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "message.h"
 #include "philo.h"
 #include "utils.h"
-#include <bits/types/struct_timeval.h>
-#include <pthread.h>
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include <sys/time.h>
-#include <time.h>
-#include <unistd.h>
-
-// soit une fonction qui fait la soustraction du temps
-// soit voir avec les last meals
-// potentiellement suprimer le ms_sleep si y'a deja un mort
-// boucle infini si 1 seul
 
 int	is_philo_alone(t_philo *th, t_fork *big, t_fork *small)
 {
@@ -56,6 +56,7 @@ void	meal_time(t_philo *th, t_fork *big, t_fork *small)
 	if (check_end(th) == 0)
 	{
 		is_he_really_full(th);
+		usleep(1);
 		print_msg(MEAL, th, true);
 	}
 	if (check_end(th) == 0)

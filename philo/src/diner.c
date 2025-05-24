@@ -18,7 +18,6 @@ void	print_msg(char *action, t_philo *th, bool last_death)
 	time = ms_time_of_day() - th->data->start;
 	pthread_mutex_unlock(th->data_lock);
 	pthread_mutex_lock(th->print_lock);
-	usleep(1);
 	if (check_end(th) == 0)
 		printf("%d %d %s", time, th->id, action);
 	else if (last_death == true)
