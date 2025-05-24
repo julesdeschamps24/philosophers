@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:43:00 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 09:43:12 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 14:35:19 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,10 @@ int	main(int ac, char **av)
 	if (init_table(&table, ac, av) != 0)
 		return (1);
 	if (diner_sim(&table) != 0)
-		return (destroy_mutex(table.fork, table.data->nb_philo, 1));
+	{
+		destroy_mutex(table.fork, table.data->nb_philo, 1);
+		return (error_handler(NULL, &table, table.data->nb_philo));
+	}
 	else
 	{
 		if (destroy_mutex(table.fork, (table.data->nb_philo), 0) != 0)
