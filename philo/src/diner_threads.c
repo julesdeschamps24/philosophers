@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:41:32 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 14:37:57 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 14:56:34 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ static int	are_init(t_philo *th)
 	int	i;
 
 	i = 0;
-	while (i < 50)
+	while (i < 300)
 	{
 		usleep(1);
 		pthread_mutex_lock(th->data_lock);
