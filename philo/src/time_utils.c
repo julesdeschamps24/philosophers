@@ -23,8 +23,11 @@ void	protect_ms_sleep(size_t ms, t_philo *th)
 	start = ms_time_of_day();
 	while ((ms_time_of_day() - start) < ms)
 	{
-		if (check_end(th) == 1)
-			return ;
+		if (th != NULL)
+		{
+			if (check_end(th) == 1)
+				return ;
+		}
 		usleep(500);
 	}
 }

@@ -22,7 +22,7 @@ int	is_philo_alone(t_philo *th, t_fork *big, t_fork *small)
 		pthread_mutex_lock(th->dead_lock);
 		th->data->end = true;
 		pthread_mutex_unlock(th->dead_lock);
-		protect_ms_sleep(th->data->t_die, th);
+		protect_ms_sleep(th->data->t_die, NULL);
 		print_msg(RIP, th, true);
 		pthread_mutex_unlock(&big->fork);
 		return (1);
