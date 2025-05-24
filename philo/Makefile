@@ -5,7 +5,6 @@ CFLAGS= -Wall -Wextra -Werror -I incs -g
 
 SRC_DIR = src/
 OBJ_DIR = obj/
-HEADER= incs/philo.h
 
 SRC = main.c \
 	  parsing.c \
@@ -28,7 +27,7 @@ ARGS = 5 800 200 200
 
 all: $(NAME)
 
-$(NAME): $(HEADER) $(OBJS)
+$(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 $(OBJ_DIR)%.o : $(SRC_DIR)%.c | $(OBJ_DIR)
