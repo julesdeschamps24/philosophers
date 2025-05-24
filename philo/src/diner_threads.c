@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:41:32 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 14:32:12 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 14:37:57 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	check_end(t_philo *th)
 	return (0);
 }
 
-int	routine(t_philo *th, int i)
+static int	routine(t_philo *th, int i)
 {
 	if (i == 0)
 	{
@@ -52,7 +52,7 @@ int	routine(t_philo *th, int i)
 	return (0);
 }
 
-int	are_init(t_philo *th)
+static int	are_init(t_philo *th)
 {
 	int	i;
 

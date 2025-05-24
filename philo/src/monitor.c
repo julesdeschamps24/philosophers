@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:43:21 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 14:32:25 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 14:38:52 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static int	check_last_meal(t_monitor *monitor)
 	return (0);
 }
 
-int	is_everyone_full(t_monitor *monitor)
+static int	is_everyone_full(t_monitor *monitor)
 {
 	pthread_mutex_lock(monitor->data_lock);
 	if (monitor->data->full == monitor->data->nb_philo)
@@ -57,7 +57,7 @@ int	is_everyone_full(t_monitor *monitor)
 	return (0);
 }
 
-int	are_you_there_philos(t_monitor *m)
+static int	are_you_there_philos(t_monitor *m)
 {
 	int	i;
 

@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:30:04 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 09:40:17 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 14:36:34 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "philo.h"
 #include "utils.h"
 
-int	is_philo_alone(t_philo *th, t_fork *big, t_fork *small)
+static int	is_philo_alone(t_philo *th, t_fork *big, t_fork *small)
 {
 	if (small->id == big->id)
 	{
@@ -29,7 +29,7 @@ int	is_philo_alone(t_philo *th, t_fork *big, t_fork *small)
 	return (0);
 }
 
-void	is_he_really_full(t_philo *th)
+static void	is_he_really_full(t_philo *th)
 {
 	pthread_mutex_lock(th->data_lock);
 	th->nb_meal++;
