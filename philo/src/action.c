@@ -22,7 +22,7 @@ int	is_philo_alone(t_philo *th, t_fork *big, t_fork *small)
 		pthread_mutex_lock(th->dead_lock);
 		th->data->end = true;
 		pthread_mutex_unlock(th->dead_lock);
-		print_msg(RIP, th, false);
+		print_msg(RIP, th);
 		pthread_mutex_unlock(&big->fork);
 		return (1);
 	}
@@ -32,12 +32,12 @@ int	is_philo_alone(t_philo *th, t_fork *big, t_fork *small)
 void	meal_time(t_philo *th, t_fork *big, t_fork *small)
 {
 	pthread_mutex_lock(&big->fork);
-	print_msg(FORK, th, false);
+	print_msg(FORK, th);
 	if (is_philo_alone(th, big, small) == 1)
 		return ;
 	pthread_mutex_lock(&small->fork);
-	print_msg(FORK, th, true);
-	print_msg(MEAL, th, true);
+	print_msg(FORK, th);
+	print_msg(MEAL, th);
 	ms_sleep(th->data->t_eat);
 	pthread_mutex_unlock(&small->fork);
 	pthread_mutex_unlock(&big->fork);
@@ -48,11 +48,11 @@ void	meal_time(t_philo *th, t_fork *big, t_fork *small)
 
 void	sleep_time(t_philo *th)
 {
-	print_msg(SLEEP, th, false);
+	print_msg(SLEEP, th);
 	ms_sleep(th->data->t_sleep);
 }
 
 void	thinking_about_good_old_time(t_philo *th)
 {
-	print_msg(THINK, th, false);
+	print_msg(THINK, th);
 }

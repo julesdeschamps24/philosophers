@@ -10,15 +10,13 @@
 #include <time.h>
 #include <unistd.h>
 
-void	print_msg(char *action, t_philo *th, bool already_lock)
+void	print_msg(char *action, t_philo *th)
 {
 	int	time;
 
-	if (already_lock == false)
-		pthread_mutex_lock(th->data_lock);
+	pthread_mutex_lock(th->data_lock);
 	time = ms_time_of_day() - th->data->start;
-	if (already_lock == false)
-		pthread_mutex_unlock(th->data_lock);
+	pthread_mutex_unlock(th->data_lock);
 	pthread_mutex_lock(th->print_lock);
 	printf("%d %d %s", time, th->id, action);
 	pthread_mutex_unlock(th->print_lock);
