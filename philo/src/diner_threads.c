@@ -28,8 +28,12 @@ int	routine(t_philo *th, int i)
 		meal_time(th, &th->left_fork->fork, &th->right_fork->fork);
 	else
 		meal_time(th, &th->right_fork->fork, &th->left_fork->fork);
-	if (i >= (th->data->max_eat - 1) && th->data->max_eat > -1)
-		return (1);
+	if (i == (th->data->max_eat - 1) && th->data->max_eat > -1)
+	{
+		pthread_mutex_lock(th->data_lock);
+		th->data->full++;
+		pthread_mutex_unlock(th->data_lock);
+	}
 	if (check_end(th) == 1)
 		return (1);
 	sleep_time(th);
@@ -58,8 +62,5 @@ void	*diner(void *thread)
 			break ;
 		i++;
 	}
-	pthread_mutex_lock(th.data_lock);
-	th.data->full++;
-	pthread_mutex_unlock(th.data_lock);
 	return (0);
 }

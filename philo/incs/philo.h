@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/23 11:45:50 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 02:22:04 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,5 +91,6 @@ void					thinking_about_good_old_time(t_philo *th);
 void					*monitor(void *m_ptr);
 void					init_monitor(t_table *table, t_monitor *monitor);
 void					print_msg(char *action, t_philo *th, bool already_lock);
+int						check_end(t_philo *th);
 
 #endif
