@@ -20,14 +20,14 @@ static int	check_last_meal(t_monitor *monitor)
 	while (i < monitor->data->nb_philo)
 	{
 		last_meal = (ms_time_of_day() - *(monitor->philo[i].last_meal));
-		if (last_meal > (size_t)monitor->data->t_die
+		if (last_meal >= (size_t)monitor->data->t_die
 			&& *(monitor->philo[i].last_meal) > 0)
 		{
 			pthread_mutex_unlock(monitor->data_lock);
 			pthread_mutex_lock(monitor->dead_lock);
 			monitor->data->end = true;
 			pthread_mutex_unlock(monitor->dead_lock);
-			print_msg(RIP, &monitor->philo[i], false);
+			print_msg(RIP, &monitor->philo[i], true);
 			return (1);
 		}
 		i++;
@@ -70,7 +70,7 @@ void	*monitor(void *m_ptr)
 			break ;
 		}
 		pthread_mutex_unlock(m.dead_lock);
-		usleep(200);
+		usleep(100);
 	}
 	return (0);
 }

@@ -10,7 +10,7 @@
 #include <time.h>
 #include <unistd.h>
 
-void	print_msg(char *action, t_philo *th)
+void	print_msg(char *action, t_philo *th, bool last_death)
 {
 	int	time;
 
@@ -18,7 +18,10 @@ void	print_msg(char *action, t_philo *th)
 	time = ms_time_of_day() - th->data->start;
 	pthread_mutex_unlock(th->data_lock);
 	pthread_mutex_lock(th->print_lock);
-	printf("%d %d %s", time, th->id, action);
+	if (check_end(th) == 0)
+		printf("%d %d %s", time, th->id, action);
+	else if (last_death == true)
+		printf("%d %d %s", time, th->id, action);
 	pthread_mutex_unlock(th->print_lock);
 }
 

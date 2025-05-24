@@ -22,7 +22,7 @@ int	is_philo_alone(t_philo *th, t_fork *big, t_fork *small)
 		pthread_mutex_lock(th->dead_lock);
 		th->data->end = true;
 		pthread_mutex_unlock(th->dead_lock);
-		print_msg(RIP, th);
+		print_msg(RIP, th, true);
 		pthread_mutex_unlock(&big->fork);
 		return (1);
 	}
@@ -32,27 +32,36 @@ int	is_philo_alone(t_philo *th, t_fork *big, t_fork *small)
 void	meal_time(t_philo *th, t_fork *big, t_fork *small)
 {
 	pthread_mutex_lock(&big->fork);
-	print_msg(FORK, th);
+	if (check_end(th) == 0)
+		print_msg(FORK, th, false);
 	if (is_philo_alone(th, big, small) == 1)
 		return ;
 	pthread_mutex_lock(&small->fork);
-	print_msg(FORK, th);
-	print_msg(MEAL, th);
-	ms_sleep(th->data->t_eat);
-	pthread_mutex_unlock(&small->fork);
-	pthread_mutex_unlock(&big->fork);
+	if (check_end(th) == 0)
+		print_msg(FORK, th, false);
+	if (check_end(th) == 0)
+		print_msg(MEAL, th, false);
 	pthread_mutex_lock(th->data_lock);
 	*(th->last_meal) = ms_time_of_day();
 	pthread_mutex_unlock(th->data_lock);
+	if (check_end(th) == 0)
+		ms_sleep(th->data->t_eat);
+	pthread_mutex_lock(th->data_lock);
+	*(th->last_meal) = ms_time_of_day();
+	pthread_mutex_unlock(th->data_lock);
+	pthread_mutex_unlock(&small->fork);
+	pthread_mutex_unlock(&big->fork);
 }
 
 void	sleep_time(t_philo *th)
 {
-	print_msg(SLEEP, th);
+	if (check_end(th) == 0)
+		print_msg(SLEEP, th, false);
 	ms_sleep(th->data->t_sleep);
 }
 
 void	thinking_about_good_old_time(t_philo *th)
 {
-	print_msg(THINK, th);
+	if (check_end(th) == 0)
+		print_msg(THINK, th, false);
 }
