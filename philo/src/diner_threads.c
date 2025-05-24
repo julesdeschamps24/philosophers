@@ -58,6 +58,8 @@ void	*diner(void *thread)
 	pthread_mutex_unlock(th.data_lock);
 	while (1)
 	{
+		if (th.id % 2 == 1)
+			usleep(100);
 		if (routine(&th, i) == 1)
 			break ;
 		i++;

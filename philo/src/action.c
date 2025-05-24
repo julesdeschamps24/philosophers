@@ -15,19 +15,26 @@
 // potentiellement suprimer le ms_sleep si y'a deja un mort
 // boucle infini si 1 seul
 
-void	meal_time(t_philo *th, t_fork *big, t_fork *small)
+int	is_philo_alone(t_philo *th, t_fork *big, t_fork *small)
 {
-	pthread_mutex_lock(&big->fork);
-	print_msg(FORK, th, false);
-	if(small->id == big->id)
+	if (small->id == big->id)
 	{
 		pthread_mutex_lock(th->data_lock);
 		th->data->end = true;
 		print_msg(RIP, th, true);
 		pthread_mutex_unlock(th->data_lock);
 		pthread_mutex_unlock(&big->fork);
-		return;
+		return (1);
 	}
+	return (0);
+}
+
+void	meal_time(t_philo *th, t_fork *big, t_fork *small)
+{
+	pthread_mutex_lock(&big->fork);
+	print_msg(FORK, th, false);
+	if (is_philo_alone(th, big, small) == 1)
+		return ;
 	pthread_mutex_lock(&small->fork);
 	pthread_mutex_lock(th->data_lock);
 	if (th->data->end == false)
