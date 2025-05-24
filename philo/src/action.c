@@ -15,14 +15,20 @@
 // potentiellement suprimer le ms_sleep si y'a deja un mort
 // boucle infini si 1 seul
 
-void	meal_time(t_philo *th, t_mtx *big, t_mtx *small)
+void	meal_time(t_philo *th, t_fork *big, t_fork *small)
 {
-	pthread_mutex_lock(big);
-	pthread_mutex_lock(th->data_lock);
-	if (th->data->end == false)
-		print_msg(FORK, th, true);
-	pthread_mutex_unlock(th->data_lock);
-	pthread_mutex_lock(small);
+	pthread_mutex_lock(&big->fork);
+	print_msg(FORK, th, false);
+	if(small->id == big->id)
+	{
+		pthread_mutex_lock(th->data_lock);
+		th->data->end = true;
+		print_msg(RIP, th, true);
+		pthread_mutex_unlock(th->data_lock);
+		pthread_mutex_unlock(&big->fork);
+		return;
+	}
+	pthread_mutex_lock(&small->fork);
 	pthread_mutex_lock(th->data_lock);
 	if (th->data->end == false)
 		print_msg(FORK, th, true);
@@ -32,8 +38,8 @@ void	meal_time(t_philo *th, t_mtx *big, t_mtx *small)
 		print_msg(MEAL, th, true);
 	pthread_mutex_unlock(th->data_lock);
 	ms_sleep(th->data->t_eat);
-	pthread_mutex_unlock(small);
-	pthread_mutex_unlock(big);
+	pthread_mutex_unlock(&small->fork);
+	pthread_mutex_unlock(&big->fork);
 	pthread_mutex_lock(th->data_lock);
 	*(th->last_meal) = ms_time_of_day();
 	pthread_mutex_unlock(th->data_lock);

@@ -25,9 +25,9 @@ int	check_end(t_philo *th)
 int	routine(t_philo *th, int i)
 {
 	if (th->left_fork->id > th->right_fork->id)
-		meal_time(th, &th->left_fork->fork, &th->right_fork->fork);
+		meal_time(th, th->left_fork, th->right_fork);
 	else
-		meal_time(th, &th->right_fork->fork, &th->left_fork->fork);
+		meal_time(th, th->right_fork, th->left_fork);
 	if (i == (th->data->max_eat - 1) && th->data->max_eat > -1)
 	{
 		pthread_mutex_lock(th->data_lock);
