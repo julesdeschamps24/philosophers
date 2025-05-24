@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:44:00 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 14:21:15 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 14:32:32 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	thread_create(t_table *table)
 	i = 0;
 	while (i < table->data->nb_philo)
 	{
-		if (pthread_create(&table->philo[i].philo, NULL, &diner,
+		if (i == 3 || pthread_create(&table->philo[i].philo, NULL, &diner,
 				&table->philo[i]) != 0)
 		{
 			thread_join(table, i);

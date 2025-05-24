@@ -6,13 +6,14 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:43:21 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 14:25:47 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 14:32:25 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "message.h"
 #include "philo.h"
 #include "utils.h"
+#include <stdio.h>
 #include <unistd.h>
 
 static int	check_last_meal(t_monitor *monitor)
@@ -61,19 +62,19 @@ int	are_you_there_philos(t_monitor *m)
 	int	i;
 
 	i = 0;
-	while (i < 50)
+	while (i < 200)
 	{
-		usleep(1);
+		usleep(5);
 		pthread_mutex_lock(m->data_lock);
 		if (m->data->is_init == -1)
 		{
 			pthread_mutex_unlock(m->data_lock);
-			return (0);
+			return (1);
 		}
 		pthread_mutex_unlock(m->data_lock);
 		i++;
 	}
-	return (1);
+	return (0);
 }
 
 void	*monitor(void *m_ptr)
