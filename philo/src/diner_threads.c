@@ -24,6 +24,12 @@ int	check_end(t_philo *th)
 
 int	routine(t_philo *th, int i)
 {
+	if(i == 0)
+	{
+		pthread_mutex_lock(th->data_lock);
+		*(th->last_meal) = ms_time_of_day();
+		pthread_mutex_unlock(th->data_lock);
+	}
 	if (th->left_fork->id > th->right_fork->id)
 		meal_time(th, th->left_fork, th->right_fork);
 	else

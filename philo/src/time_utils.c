@@ -1,6 +1,7 @@
 #include "message.h"
 #include "philo.h"
 #include "unistd.h"
+#include <pthread.h>
 #include <stddef.h>
 
 size_t	ms_time_of_day(void)
@@ -15,11 +16,15 @@ size_t	ms_time_of_day(void)
 	return (((tv.tv_sec % 10000) * 1000) + tv.tv_usec / 1000);
 }
 
-void	ms_sleep(size_t ms)
+void	protect_ms_sleep(size_t ms, t_philo *th)
 {
 	size_t	start;
 
 	start = ms_time_of_day();
 	while ((ms_time_of_day() - start) < ms)
+	{
+		if (check_end(th) == 1)
+			return ;
 		usleep(500);
+	}
 }
