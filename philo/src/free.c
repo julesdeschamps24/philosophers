@@ -1,16 +1,24 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   free.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/24 09:42:11 by judescha          #+#    #+#             */
+/*   Updated: 2025/05/24 09:42:14 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "message.h"
 #include "philo.h"
-#include "message.h"
-#include "message.h"
-#include <pthread.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 void	free_table(t_table *table, int size)
 {
-	int i;
+	int	i;
 
 	i = 0;
-	while(i < size)
+	while (i < size)
 	{
 		free(table->philo[i].last_meal);
 		i++;

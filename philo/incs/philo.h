@@ -6,13 +6,14 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 09:37:29 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 09:44:44 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PHILO_H
 # define PHILO_H
 
+# include <bits/types/struct_timeval.h>
 # include <errno.h>
 # include <pthread.h>
 # include <stdbool.h>

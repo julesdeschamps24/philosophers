@@ -1,14 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   diner.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/24 09:40:30 by judescha          #+#    #+#             */
+/*   Updated: 2025/05/24 09:41:21 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "message.h"
 #include "philo.h"
 #include "utils.h"
-#include <bits/types/struct_timeval.h>
-#include <pthread.h>
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <sys/time.h>
-#include <time.h>
-#include <unistd.h>
 
 void	print_msg(char *action, t_philo *th, bool last_death)
 {

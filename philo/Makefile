@@ -1,7 +1,7 @@
 NAME = philo
 
 CC=cc
-CFLAGS= -Wall -Wextra -I incs -g #TODO add Werror
+CFLAGS= -Wall -Wextra -Werror -I incs -g
 
 SRC_DIR = src/
 OBJ_DIR = obj/
@@ -24,7 +24,7 @@ OBJ = $(SRC:.c=.o)
 
 OBJS = $(addprefix $(OBJ_DIR), $(OBJ))
 
-ARGS = 4 310 200 200 
+ARGS = 5 800 200 200 
 
 all: $(NAME)
 

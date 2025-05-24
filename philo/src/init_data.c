@@ -1,10 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   init_data.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/24 09:42:36 by judescha          #+#    #+#             */
+/*   Updated: 2025/05/24 09:42:44 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "message.h"
 #include "philo.h"
-#include "pthread.h"
 #include "utils.h"
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 static void	data_from_input(t_table *table, int ac, char **av)
 {

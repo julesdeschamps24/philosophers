@@ -6,14 +6,13 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:30:04 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 09:37:39 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 09:40:17 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "message.h"
 #include "philo.h"
 #include "utils.h"
-#include <sys/time.h>
 
 int	is_philo_alone(t_philo *th, t_fork *big, t_fork *small)
 {

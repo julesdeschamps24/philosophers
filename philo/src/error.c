@@ -1,8 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   error.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/24 09:41:54 by judescha          #+#    #+#             */
+/*   Updated: 2025/05/24 09:42:01 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "philo.h"
 #include "utils.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
 
 int	error_handler(char *err_msg, t_table *ptr, int size)
 {

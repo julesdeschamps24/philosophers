@@ -1,14 +1,16 @@
-#include "philo.h"
-#include <bits/types/struct_timeval.h>
-#include <pthread.h>
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <sys/time.h>
-#include <time.h>
-#include <unistd.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/24 09:43:00 by judescha          #+#    #+#             */
+/*   Updated: 2025/05/24 09:43:12 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-// checker si tous les mutex sont bien initialiser
+#include "philo.h"
 
 int	main(int ac, char **av)
 {

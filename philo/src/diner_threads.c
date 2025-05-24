@@ -1,14 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   diner_threads.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/24 09:41:32 by judescha          #+#    #+#             */
+/*   Updated: 2025/05/24 09:41:48 by judescha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "message.h"
 #include "philo.h"
 #include "utils.h"
-#include <bits/types/struct_timeval.h>
-#include <pthread.h>
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <sys/time.h>
-#include <time.h>
-#include <unistd.h>
 
 int	check_end(t_philo *th)
 {
@@ -24,7 +28,7 @@ int	check_end(t_philo *th)
 
 int	routine(t_philo *th, int i)
 {
-	if(i == 0)
+	if (i == 0)
 	{
 		pthread_mutex_lock(th->data_lock);
 		*(th->last_meal) = ms_time_of_day();
