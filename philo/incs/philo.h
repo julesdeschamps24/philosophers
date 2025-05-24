@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 03:50:33 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 04:46:10 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ typedef struct s_philo
 	t_table_data		*data;
 	t_mtx				*data_lock;
 	t_mtx				*print_lock;
+	t_mtx				*dead_lock;
 	t_thr				philo;
 }						t_philo;
 
@@ -64,6 +65,7 @@ typedef struct s_monitor
 	t_philo				*philo;
 	t_mtx				*data_lock;
 	t_mtx				*print_lock;
+	t_mtx				*dead_lock;
 }						t_monitor;
 
 typedef struct s_table
@@ -73,6 +75,7 @@ typedef struct s_table
 	t_fork				*fork;
 	t_mtx				data_lock;
 	t_mtx				print_lock;
+	t_mtx				dead_lock;
 }						t_table;
 
 int						destroy_mutex(t_fork *head_mutex, int nb_destroy,

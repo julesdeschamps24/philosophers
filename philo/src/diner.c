@@ -10,8 +10,6 @@
 #include <time.h>
 #include <unistd.h>
 
-// faire un write int pour acceler le programme
-
 void	print_msg(char *action, t_philo *th, bool already_lock)
 {
 	int	time;

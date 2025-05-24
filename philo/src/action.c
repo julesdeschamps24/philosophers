@@ -19,10 +19,10 @@ int	is_philo_alone(t_philo *th, t_fork *big, t_fork *small)
 {
 	if (small->id == big->id)
 	{
-		pthread_mutex_lock(th->data_lock);
+		pthread_mutex_lock(th->dead_lock);
 		th->data->end = true;
-		print_msg(RIP, th, true);
-		pthread_mutex_unlock(th->data_lock);
+		pthread_mutex_unlock(th->dead_lock);
+		print_msg(RIP, th, false);
 		pthread_mutex_unlock(&big->fork);
 		return (1);
 	}
@@ -36,14 +36,8 @@ void	meal_time(t_philo *th, t_fork *big, t_fork *small)
 	if (is_philo_alone(th, big, small) == 1)
 		return ;
 	pthread_mutex_lock(&small->fork);
-	pthread_mutex_lock(th->data_lock);
-	if (th->data->end == false)
-		print_msg(FORK, th, true);
-	pthread_mutex_unlock(th->data_lock);
-	pthread_mutex_lock(th->data_lock);
-	if (th->data->end == false)
-		print_msg(MEAL, th, true);
-	pthread_mutex_unlock(th->data_lock);
+	print_msg(FORK, th, true);
+	print_msg(MEAL, th, true);
 	ms_sleep(th->data->t_eat);
 	pthread_mutex_unlock(&small->fork);
 	pthread_mutex_unlock(&big->fork);

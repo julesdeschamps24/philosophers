@@ -12,13 +12,13 @@
 
 int	check_end(t_philo *th)
 {
-	pthread_mutex_lock(th->data_lock);
+	pthread_mutex_lock(th->dead_lock);
 	if (th->data->end == true)
 	{
-		pthread_mutex_unlock(th->data_lock);
+		pthread_mutex_unlock(th->dead_lock);
 		return (1);
 	}
-	pthread_mutex_unlock(th->data_lock);
+	pthread_mutex_unlock(th->dead_lock);
 	return (0);
 }
 
