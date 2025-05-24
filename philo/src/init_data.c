@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:42:36 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 09:42:44 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 13:56:17 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ static void	data_from_input(t_table *table, int ac, char **av)
 {
 	table->data->start = 0;
 	table->data->full = 0;
+	table->data->is_init = 0;
 	table->data->end = false;
 	table->data->nb_philo = ft_atoi(av[1]);
 	table->data->t_die = ft_atoi(av[2]);

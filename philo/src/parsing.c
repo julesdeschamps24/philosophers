@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:43:46 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 09:43:51 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 14:22:51 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static int	check_int(char *av)
 		return (error_handler(INT_LIMIT, NULL, 0));
 	if (ft_strlen(av) == 10)
 	{
-		while (i < 10)
+		while (i < 100)
 		{
 			if (av[i] > max[i] && (av[i] >= '0' && av[i] <= '9'))
 				return (error_handler(INT_LIMIT, NULL, 0));

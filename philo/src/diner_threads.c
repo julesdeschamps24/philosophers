@@ -6,13 +6,16 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:41:32 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 09:41:48 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 14:25:08 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "message.h"
 #include "philo.h"
 #include "utils.h"
+#include <pthread.h>
+#include <stdio.h>
+#include <unistd.h>
 
 int	check_end(t_philo *th)
 {
@@ -49,6 +52,29 @@ int	routine(t_philo *th, int i)
 	return (0);
 }
 
+int	are_init(t_philo *th)
+{
+	int	i;
+
+	i = 0;
+	while (i < 50)
+	{
+		usleep(1);
+		pthread_mutex_lock(th->data_lock);
+		if (th->data->is_init == th->data->nb_philo)
+		{
+			pthread_mutex_unlock(th->data_lock);
+			return (0);
+		}
+		pthread_mutex_unlock(th->data_lock);
+		i++;
+	}
+	pthread_mutex_lock(th->data_lock);
+	th->data->is_init = -1;
+	pthread_mutex_unlock(th->data_lock);
+	return (1);
+}
+
 void	*diner(void *thread)
 {
 	int		i;
@@ -56,6 +82,8 @@ void	*diner(void *thread)
 
 	i = 0;
 	th = *(t_philo *)thread;
+	if (are_init(&th) == 1)
+		return (0);
 	pthread_mutex_lock(th.data_lock);
 	if (th.data->start == 0)
 		th.data->start = ms_time_of_day();

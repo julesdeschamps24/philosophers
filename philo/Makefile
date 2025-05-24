@@ -27,7 +27,7 @@ ARGS = 5 800 200 200
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
+$(NAME): $(HEADER) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 $(OBJ_DIR)%.o : $(SRC_DIR)%.c | $(OBJ_DIR)

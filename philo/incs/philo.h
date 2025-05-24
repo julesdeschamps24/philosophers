@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 10:40:31 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 09:44:44 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 14:20:49 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ typedef struct s_table_data
 	size_t				start;
 	int					full;
 	int					nb_philo;
+	int					is_init;
 	int					t_die;
 	int					t_eat;
 	int					t_sleep;
@@ -95,7 +96,6 @@ void					sleep_time(t_philo *th);
 void					thinking_about_good_old_time(t_philo *th);
 void					*monitor(void *m_ptr);
 void					init_monitor(t_table *table, t_monitor *monitor);
-// void					print_msg(char *action, t_philo *th);
 void					print_msg(char *action, t_philo *th, bool last_death);
 int						check_end(t_philo *th);
 

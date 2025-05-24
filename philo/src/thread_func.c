@@ -6,12 +6,14 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:44:00 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 09:44:02 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/24 14:21:15 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "philo.h"
 #include "message.h"
+#include "philo.h"
+#include <pthread.h>
+#include <stdio.h>
 
 int	thread_join(t_table *table, int nb_join)
 {
@@ -40,6 +42,9 @@ int	thread_create(t_table *table)
 			thread_join(table, i);
 			return (error_handler(THR_CREATE, NULL, 0));
 		}
+		pthread_mutex_lock(&table->data_lock);
+		table->data->is_init++;
+		pthread_mutex_unlock(&table->data_lock);
 		i++;
 	}
 	return (0);
