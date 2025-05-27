@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:43:21 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/27 09:44:15 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/27 13:57:43 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,9 @@ static int	are_you_there_philos(t_monitor *m)
 		if (m->data->is_init == m->data->nb_philo)
 		{
 			pthread_mutex_unlock(m->data_lock);
+			i = 0;
+			while (i < 10)
+				i++;
 			return (0);
 		}
 		pthread_mutex_unlock(m->data_lock);
