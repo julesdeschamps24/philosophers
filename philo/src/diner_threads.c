@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:41:32 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/24 14:56:34 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/27 09:42:51 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,14 +84,19 @@ void	*diner(void *thread)
 	th = *(t_philo *)thread;
 	if (are_init(&th) == 1)
 		return (0);
+	while (i < 100)
+	{
+		if (th.id % 2 == 1)
+			usleep(100);
+		i++;
+	}
+	i = 0;
 	pthread_mutex_lock(th.data_lock);
 	if (th.data->start == 0)
 		th.data->start = ms_time_of_day();
 	pthread_mutex_unlock(th.data_lock);
 	while (1)
 	{
-		if (th.id % 2 == 1)
-			usleep(100);
 		if (routine(&th, i) == 1)
 			break ;
 		i++;
