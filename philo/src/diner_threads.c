@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:41:32 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/27 09:42:51 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/27 09:51:43 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ void	*diner(void *thread)
 	th = *(t_philo *)thread;
 	if (are_init(&th) == 1)
 		return (0);
-	while (i < 100)
+	while (i < 10)
 	{
 		if (th.id % 2 == 1)
 			usleep(100);
