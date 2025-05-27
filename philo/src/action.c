@@ -6,7 +6,7 @@
 /*   By: judescha <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/24 09:30:04 by judescha          #+#    #+#             */
-/*   Updated: 2025/05/27 09:40:24 by judescha         ###   ########.fr       */
+/*   Updated: 2025/05/27 18:28:29 by judescha         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static void	is_he_really_full(t_philo *th)
 	pthread_mutex_lock(th->data_lock);
 	th->nb_meal++;
 	pthread_mutex_unlock(th->data_lock);
-	if (th->nb_meal == (th->data->max_eat - 1) && th->data->max_eat > -1)
+	if (th->nb_meal == th->data->max_eat && th->data->max_eat > -1)
 	{
 		pthread_mutex_lock(th->data_lock);
 		th->data->full++;
